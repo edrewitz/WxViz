@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
           auto-update-conda: true
           python-version: '3.13'
@@ -38,7 +38,7 @@ jobs:
 
       # Pass downloaded GFS data files to the plotting jobs (does not push to repo)
       - name: Upload downloaded GFS data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gfs-pressure-data
           path: Data/GFS0P25/GPH/GRIB2/
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure Git identity
         run: |
@@ -58,21 +58,23 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
       - name: Download GFS data artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
           path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
           auto-update-conda: true
           python-version: '3.13'
 
-      - name: Install packages & run 850mb Python script
+      - name: Create environment & run 850mb Python script
         shell: bash -l {0}
         run: |
+          conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
+          pip install wxdata
           python python/GFS/Dynamics/plot_850mb.py
 
   # Job 3: Plot 500mb heights
@@ -81,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure Git identity
         run: |
@@ -89,21 +91,23 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
       - name: Download GFS data artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
           path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
           auto-update-conda: true
           python-version: '3.13'
 
-      - name: Install packages & run 500mb Python script
+      - name: Create environment & run 500mb Python script
         shell: bash -l {0}
         run: |
+          conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
+          pip install wxdata
           python python/GFS/Dynamics/plot_500mb.py
 
   # Job 4: Plot 200mb heights
@@ -112,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure Git identity
         run: |
@@ -120,19 +124,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
       - name: Download GFS data artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
           path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
           auto-update-conda: true
           python-version: '3.13'
 
-      - name: Install packages & run 200mb Python script
+      - name: Create environment & run 200mb Python script
         shell: bash -l {0}
         run: |
+          conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
+          pip install wxdata
           python python/GFS/Dynamics/plot_200mb.py
