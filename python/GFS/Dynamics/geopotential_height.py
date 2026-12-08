@@ -66,8 +66,6 @@ z500 = gfs_post_processing.primary_gfs_post_processing(path_to_data,
                                                         northern_bound)
 
 
-#z500 = ds.sel(isobaricInhPa=500)
-
 # Create our figure
 for i in range(0, len(z500['step']), 1):
     fig = plt.figure(figsize=(12,12))
