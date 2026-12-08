@@ -51,7 +51,7 @@ echo "========================================="
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 # GFS 0.25x0.25 Degree Geopotential Height Data Directory
-geopotential_height="$repo_root/Data/GFS0P25/GPH/GRIB2"
+geopotential_height="$repo_root/Data/GFS0P25/PRESSURE/GRIB2"
 
 
 ### DOWNLOADS ###

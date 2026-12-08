@@ -16,6 +16,7 @@ import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
 import subprocess
+import time
 
 
 from wxdata import gfs_post_processing
@@ -23,7 +24,7 @@ from datetime import datetime, timedelta, UTC
 from pathlib import Path
 
 
-def _commit_and_push(folder_path, commit_message):
+def _commit_and_push(folder_path, commit_message, retries=3):
     
     """
     This function commits graphics to a folder path.
@@ -34,16 +35,30 @@ def _commit_and_push(folder_path, commit_message):
     
     2) commit_message (String) - Details on the commit.
     
-    Optional Arguments: None
+    Optional Arguments: 1
+    
+    1) retries (Integer) - Number of retries. 
    
     """
     subprocess.run(["git", "add", folder_path], check=True)
 
+    # Check if there are staged changes
     status = subprocess.run(["git", "diff", "--staged", "--quiet"])
-    if status.returncode != 0:
-        subprocess.run(["git", "commit", "-m", commit_message], check=True)
-        subprocess.run(["git", "push"], check=True)
-        print(f"Pushed: {commit_message}")
+    if status.returncode == 0:
+        return
+
+    subprocess.run(["git", "commit", "-m", commit_message], check=True)
+
+    for attempt in range(retries):
+        # Sync with any commits pushed while plots were generating
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
+        push = subprocess.run(["git", "push", "origin", "main"])
+        if push.returncode == 0:
+            print(f"Pushed: {commit_message}")
+            return
+        time.sleep(2)
+
+    raise RuntimeError(f"Failed to push {commit_message} after {retries} attempts.")
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -63,7 +78,7 @@ mpl.rcParams['font.weight'] = 'bold'
 os.makedirs(target_folder_200_global, exist_ok=True)
 
 # Defines our directory where the data is stored
-path_to_data = f"{repo_root}/Data/GFS0P25/GPH/GRIB2"
+path_to_data = f"{repo_root}/Data/GFS0P25/PRESSURE/GRIB2"
 
 # Ingest our data
 # Western Bound = -180 (180°W)
@@ -181,7 +196,7 @@ for i in range(0, len(z200['step']), 1):
             zorder=15)
     
     # Filename
-    filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{times[i]}.png"
+    filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')

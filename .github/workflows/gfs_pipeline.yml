@@ -41,7 +41,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: gfs-pressure-data
-          path: Data/GFS0P25/GPH/GRIB2/
+          path: Data/GFS0P25/PRESSURE/GRIB2/
           retention-days: 1
 
   # Job 2: Plot 850mb heights
@@ -61,7 +61,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
-          path: Data/GFS0P25/GPH/GRIB2
+          path: Data/GFS0P25/PRESSURE/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v4
@@ -94,7 +94,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
-          path: Data/GFS0P25/GPH/GRIB2
+          path: Data/GFS0P25/PRESSURE/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v4
@@ -127,7 +127,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: gfs-pressure-data
-          path: Data/GFS0P25/GPH/GRIB2
+          path: Data/GFS0P25/PRESSURE/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v4
