@@ -62,7 +62,7 @@ echo "========================================="
 # Geopotential Height - Source Server: Google Cloud
 wxdata-gfs 0p25 latest -lt pressure -v geopotential_height \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
--cdir=$geopotential_height -s google -cd True
+-cdir=$geopotential_height -s google -cd True --process False
 
 ### PYTHON PLOTTING SCRIPTS ###
 
