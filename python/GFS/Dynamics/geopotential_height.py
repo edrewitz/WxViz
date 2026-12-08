@@ -59,14 +59,14 @@ eastern_bound = 180
 southern_bound = -90
 northern_bound = 90
 
-ds = gfs_post_processing.primary_gfs_post_processing(path_to_data,
+z500 = gfs_post_processing.primary_gfs_post_processing(path_to_data,
                                                         western_bound,
                                                         eastern_bound,
                                                         southern_bound,
                                                         northern_bound)
 
 
-z500 = ds.sel(isobaricInhPa=500)
+#z500 = ds.sel(isobaricInhPa=500)
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
