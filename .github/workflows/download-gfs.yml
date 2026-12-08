@@ -33,7 +33,7 @@ jobs:
       - name: Run GFS pipeline script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/download_gfs.sh
+          sed -i 's/\r$//' scripts/gfs_pipeline.sh
           bash -x scripts/gfs_pipeline.sh
 
       - name: Commit and push updated data
