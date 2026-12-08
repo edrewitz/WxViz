@@ -18,6 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
         with:
@@ -35,14 +40,3 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/gfs_pipeline.sh
           bash -x scripts/gfs_pipeline.sh
-
-      - name: Commit and push updated graphics
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          
-          # Stage the specific folder (quotes are required due to the space in "Geopotential Height")
-          git add "Graphics/GFS/Dynamics/Geopotential Height/500/Global"
-          
-          git status
-          git diff --staged --quiet || (git commit -m "chore: update GFS 500mb graphics" && git push)

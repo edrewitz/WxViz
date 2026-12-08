@@ -15,10 +15,35 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
+import subprocess
+
 
 from wxdata import gfs_post_processing
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
+
+
+def _commit_and_push(folder_path, commit_message):
+    
+    """
+    This function commits graphics to a folder path.
+    
+    Required Arguments:
+    
+    1) folder_path (String) - Path of the directory.
+    
+    2) commit_message (String) - Details on the commit.
+    
+    Optional Arguments: None
+   
+    """
+    subprocess.run(["git", "add", folder_path], check=True)
+
+    status = subprocess.run(["git", "diff", "--staged", "--quiet"])
+    if status.returncode != 0:
+        subprocess.run(["git", "commit", "-m", commit_message], check=True)
+        subprocess.run(["git", "push"], check=True)
+        print(f"Pushed: {commit_message}")
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -168,6 +193,8 @@ for i in range(0, len(z850['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_850_global}/{filename}", bbox_inches='tight')
     
+_commit_and_push(target_folder_850_global, "GFS 850mb Geopotential Height Global Updated")
+    
 print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850_global}")
 
 #### 500 MB ####
@@ -265,6 +292,8 @@ for i in range(0, len(z500['step']), 1):
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_500_global}/{filename}", bbox_inches='tight')
+    
+_commit_and_push(target_folder_500_global, "GFS 500mb Geopotential Height Global Updated")
     
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500_global}")
 
@@ -365,4 +394,6 @@ for i in range(0, len(z200['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
     
+_commit_and_push(target_folder_200_global, "GFS 200mb Geopotential Height Global Updated")
+
 print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200_global}")
