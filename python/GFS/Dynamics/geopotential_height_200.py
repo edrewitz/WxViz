@@ -158,7 +158,7 @@ for i in range(0, len(z200['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(1080, 1260, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
