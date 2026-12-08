@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run GFS download script
-        run: scripts/download_gfs.sh
+        run: WxViz/scripts/download_gfs.sh
 
       - name: Commit and push updated data
         run: |
