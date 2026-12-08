@@ -55,7 +55,7 @@ surface_grib="$current_dir/Data/GFS0P25/SURFACE/GRIB2"
 pressure_netcdf="$current_dir/Data/GFS0P25/PRESSURE/NETCDF"
 surface_netcdf="$current_dir/Data/GFS0P25/SURFACE/NETCDF"
 
-wxdata-gfs 0p25 latest -lt pressure -cdir=$pressure_grib \
+wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -cdir=$pressure_grib \
 --netcdf True --ncdir=$pressure_netcdf --ncfname gfs_pressure.nc &
-wxdata-gfs 0p25 latest -lt surface -cdir=$surface_grib \
+wxdata-gfs 0p25 latest -lt surface -v pressure -cdir=$surface_grib \
 --netcdf True --ncdir=$surface_netcdf --ncfname gfs_surface.nc
