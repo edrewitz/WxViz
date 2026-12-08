@@ -36,14 +36,12 @@ jobs:
           sed -i 's/\r$//' scripts/download_gfs.sh
           bash -x scripts/download_gfs.sh
 
-      # Pass downloaded GFS data files to the plotting jobs
+      # Pass downloaded GFS data files to the plotting jobs (does not push to repo)
       - name: Upload downloaded GFS data
         uses: actions/upload-artifact@v4
         with:
           name: gfs-pressure-data
-          path: |
-            GFS0P25/
-            # Add any other raw data folder paths created by your shell script here
+          path: Data/GFS0P25/GPH/GRIB2/
           retention-days: 1
 
   # Job 2: Plot 850mb heights
@@ -63,6 +61,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gfs-pressure-data
+          path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
@@ -93,6 +92,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gfs-pressure-data
+          path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
@@ -123,6 +123,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gfs-pressure-data
+          path: Data/GFS0P25/GPH/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
