@@ -196,9 +196,9 @@ for i in range(0, len(z200['step']), 1):
             zorder=15)
     
     # Filename
-    if times[i] < 10:
+    if int(times[i]) < 10:
         filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
-    elif times[i] >= 10 and times[i] < 100:
+    elif int(times[i]) >= 10 and int(times[i]) < 100:
         filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
         filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
