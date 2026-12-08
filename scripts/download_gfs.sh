@@ -8,7 +8,7 @@
 set -e
 
 # Define environment name
-ENV_NAME="gfs_pipeline"
+ENV_NAME="gfs_pressure"
 current_dir=$(pwd)
 
 echo "========================================="
@@ -63,14 +63,3 @@ echo "========================================="
 wxdata-gfs 0p25 latest -lt pressure -v geopotential_height \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
 -cdir=$geopotential_height -s google -cd True --process False
-
-### PYTHON PLOTTING SCRIPTS ###
-
-echo "========================================="
-echo "Running Python Scripts..."
-echo "========================================="
-
-# Geopotential Height
-python $repo_root/python/GFS/Dynamics/geopotential_height.py
-
-echo "geopotential_height.py - Done"

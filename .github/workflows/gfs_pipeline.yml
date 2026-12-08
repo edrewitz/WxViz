@@ -11,17 +11,12 @@ permissions:
   contents: write
 
 jobs:
-  gfs_pipeline:
+  # Job 1: Download GFS pressure data via shell script
+  download_gfs:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Configure Git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
@@ -35,8 +30,108 @@ jobs:
             ln -s "$CONDA" "$HOME/miniconda3"
           fi
 
-      - name: Run GFS pipeline script
+      - name: Run GFS download shell script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/gfs_pipeline.sh
-          bash -x scripts/gfs_pipeline.sh
+          sed -i 's/\r$//' scripts/download_gfs.sh
+          bash -x scripts/download_gfs.sh
+
+      # Pass downloaded GFS data files to the plotting jobs
+      - name: Upload downloaded GFS data
+        uses: actions/upload-artifact@v4
+        with:
+          name: gfs-pressure-data
+          path: |
+            GFS0P25/
+            # Add any other raw data folder paths created by your shell script here
+          retention-days: 1
+
+  # Job 2: Plot 850mb heights
+  plot_850mb:
+    needs: download_gfs_pressure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download GFS data artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gfs-pressure-data
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Install packages & run 850mb Python script
+        shell: bash -l {0}
+        run: |
+          conda activate gfs_pressure
+          python python/GFS/Dynamics/plot_850mb.py
+
+  # Job 3: Plot 500mb heights
+  plot_500mb:
+    needs: plot_850mb
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download GFS data artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gfs-pressure-data
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Install packages & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda activate gfs_pressure
+          python python/GFS/Dynamics/plot_500mb.py
+
+  # Job 4: Plot 200mb heights
+  plot_200mb:
+    needs: plot_500mb
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download GFS data artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gfs-pressure-data
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Install packages & run 200mb Python script
+        shell: bash -l {0}
+        run: |
+          conda activate gfs_pressure
+          python python/GFS/Dynamics/plot_200mb.py
