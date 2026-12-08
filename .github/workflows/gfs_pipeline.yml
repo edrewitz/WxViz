@@ -48,7 +48,7 @@ jobs:
 
   # Job 2: Plot 850mb heights
   plot_850mb:
-    needs: download_gfs_pressure
+    needs: download_gfs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
