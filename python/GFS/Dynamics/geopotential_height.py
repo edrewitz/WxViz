@@ -162,8 +162,8 @@ for i in range(0, len(z850['step']), 1):
                     facecolor='bisque'),
             zorder=15)
     
-    # Names our file for the forecast hour frame
-    filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
+    # Filename
+    filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f{times[i]}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_850_global}/{filename}", bbox_inches='tight')
@@ -260,8 +260,8 @@ for i in range(0, len(z500['step']), 1):
                     facecolor='bisque'),
             zorder=15)
     
-    # Names our file for the forecast hour frame
-    filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
+    # Filename
+    filename = f"gfs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{times[i]}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_500_global}/{filename}", bbox_inches='tight')
@@ -359,8 +359,8 @@ for i in range(0, len(z200['step']), 1):
                     facecolor='bisque'),
             zorder=15)
     
-    # Names our file for the forecast hour frame
-    filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
+    # Filename
+    filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{times[i]}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
