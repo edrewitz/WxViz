@@ -1,5 +1,5 @@
-# GFS Download Workflow
-name: Download GFS Data
+# Global Forecast System (GFS) Pipeline Workflow
+name: GFS Pipeline Workflow
 
 on:
   schedule:
@@ -30,11 +30,11 @@ jobs:
             ln -s "$CONDA" "$HOME/miniconda3"
           fi
 
-      - name: Run GFS download script
+      - name: Run GFS pipeline script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/download_gfs.sh
-          bash -x scripts/download_gfs.sh
+          bash -x scripts/gfs_pipeline.sh
 
       - name: Commit and push updated data
         run: |

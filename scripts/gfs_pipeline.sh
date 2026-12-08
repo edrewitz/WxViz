@@ -1,23 +1,21 @@
 #!/bin/bash
 
-# This script downloads the latest GFS 0.25x0.25 Pressure and Surface Levels from different servers.
-# GFS Pressure - Amazon Web Services
-# GFS Surface - Google Cloud
+# This file is the pipeline for all Global Forecast System (GFS) Processes
 
-# This script was written by Eric J. Drewitz
+# This script is written and maintained by Eric J. Drewitz
 
 # Exit immediately if a command exits with a non-zero status
 set -e
 
 # Define environment name
-ENV_NAME="download_gfs"
+ENV_NAME="gfs_pipeline"
 current_dir=$(pwd)
 
 echo "========================================="
 echo "Creating new Conda environment: $ENV_NAME"
 echo "========================================="
 
-# 1. Initialize Conda for this script session
+# Initialize Conda for this script session
 # This replicates how conda init injects conda commands into your shell
 if [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
     source "$HOME/miniconda3/etc/profile.d/conda.sh"
@@ -28,15 +26,15 @@ else
     exit 1
 fi
 
-# 2. Create the Conda environment
+# Create the Conda environment
 conda create -n "$ENV_NAME" python=3.13 -y
 
-# 3. Activate the new environment
+# Activate the new environment
 conda activate "$ENV_NAME"
 
 pip uninstall wxdata
 
-# 4. Install the wxdata package
+# Install the wxdata package
 echo "========================================="
 echo "Installing wxdata package..."
 echo "========================================="
@@ -47,14 +45,23 @@ echo "Setup complete! Environment '$ENV_NAME' is ready."
 echo "To use it in your terminal, run: conda activate $ENV_NAME"
 echo "========================================="
 
-# Define Paths
+### PATHS ###
 
+# GitHub Repository Workspace
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
-pressure_grib="$repo_root/Data/GFS0P25/PRESSURE/GRIB2"
-surface_grib="$current_dir/Data/GFS0P25/SURFACE/GRIB2"
+# GFS 0.25x0.25 Degree Geopotential Height Data Directory
+geopotential_height="$repo_root/Data/GFS0P25/GPH/GRIB2"
 
-pressure_netcdf="$repo_root/Data/GFS0P25/PRESSURE/NETCDF"
-surface_netcdf="$current_dir/Data/GFS0P25/SURFACE/NETCDF"
 
-wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib -s aws 
+### DOWNLOADS ###
+
+# Geopotential Height
+wxdata-gfs 0p25 latest -lt pressure -v geopotential_height \
+-l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 \
+-cdir=$geopotential_height -s aws 
+
+### PYTHON PLOTTING SCRIPTS ###
+
+# Geopotential Height
+python $repo_root/python/GFS/Dynamics/geopotential_height.py
