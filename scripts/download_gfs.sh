@@ -57,5 +57,4 @@ surface_grib="$current_dir/Data/GFS0P25/SURFACE/GRIB2"
 pressure_netcdf="$repo_root/Data/GFS0P25/PRESSURE/NETCDF"
 surface_netcdf="$current_dir/Data/GFS0P25/SURFACE/NETCDF"
 
-wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib -s aws \
---netcdf True --ncdir=$pressure_netcdf --ncfname gfs_pressure.nc 
+wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib -s aws 
