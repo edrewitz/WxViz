@@ -18,8 +18,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: List repository files
-        run: find . -maxdepth 3 -not -path '*/.*'
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.11'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
 
       - name: Run GFS download script
         run: bash scripts/download_gfs.sh
