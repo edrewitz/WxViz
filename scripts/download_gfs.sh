@@ -49,11 +49,12 @@ echo "========================================="
 
 # Define Paths
 
-parent_dir="$(dirname "$current_dir")"
-pressure_grib="$parent_dir/Data/GFS0P25/PRESSURE/GRIB2"
+repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+
+pressure_grib="$repo_root/Data/GFS0P25/PRESSURE/GRIB2"
 surface_grib="$current_dir/Data/GFS0P25/SURFACE/GRIB2"
 
-pressure_netcdf="$parent_dir/Data/GFS0P25/PRESSURE/NETCDF"
+pressure_netcdf="$repo_root/Data/GFS0P25/PRESSURE/NETCDF"
 surface_netcdf="$current_dir/Data/GFS0P25/SURFACE/NETCDF"
 
 wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib -s aws \
