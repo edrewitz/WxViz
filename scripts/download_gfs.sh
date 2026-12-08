@@ -29,7 +29,7 @@ else
 fi
 
 # 2. Create the Conda environment
-conda create -n "$ENV_NAME" python=3.14 -y
+conda create -n "$ENV_NAME" python=3.13 -y
 
 # 3. Activate the new environment
 conda activate "$ENV_NAME"
@@ -49,11 +49,12 @@ echo "========================================="
 
 # Define Paths
 
-pressure_grib="$current_dir/Data/GFS0P25/PRESSURE/GRIB2"
+parent_dir="$(dirname "$current_dir")"
+pressure_grib="$parent_dir/Data/GFS0P25/PRESSURE/GRIB2"
 surface_grib="$current_dir/Data/GFS0P25/SURFACE/GRIB2"
 
-pressure_netcdf="$current_dir/Data/GFS0P25/PRESSURE/NETCDF"
+pressure_netcdf="$parent_dir/Data/GFS0P25/PRESSURE/NETCDF"
 surface_netcdf="$current_dir/Data/GFS0P25/SURFACE/NETCDF"
 
-wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib \
+wxdata-gfs 0p25 latest -lt pressure -v geopotential_height -l 500 -cdir=$pressure_grib -s aws \
 --netcdf True --ncdir=$pressure_netcdf --ncfname gfs_pressure.nc 
