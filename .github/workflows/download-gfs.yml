@@ -31,7 +31,10 @@ jobs:
           fi
 
       - name: Run GFS download script
-        run: bash scripts/download_gfs.sh
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/download_gfs.sh
+          bash -x scripts/download_gfs.sh
 
       - name: Commit and push updated data
         run: |
