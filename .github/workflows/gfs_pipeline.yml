@@ -75,7 +75,7 @@ jobs:
           conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
           pip install wxdata
-          python python/GFS/Dynamics/plot_850mb.py
+          python python/GFS/Dynamics/geopotential_height_850.py
 
   # Job 3: Plot 500mb heights
   plot_500mb:
@@ -108,7 +108,7 @@ jobs:
           conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
           pip install wxdata
-          python python/GFS/Dynamics/plot_500mb.py
+          python python/GFS/Dynamics/geopotential_height_500.py
 
   # Job 4: Plot 200mb heights
   plot_200mb:
@@ -141,4 +141,4 @@ jobs:
           conda create -n gfs_pressure python=3.13 -y
           conda activate gfs_pressure
           pip install wxdata
-          python python/GFS/Dynamics/plot_200mb.py
+          python python/GFS/Dynamics/geopotential_height_200.py
