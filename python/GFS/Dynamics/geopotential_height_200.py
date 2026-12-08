@@ -136,7 +136,7 @@ for i in range(0, len(z200['step']), 1):
     c = ax.contour(z200['longitude'], 
                    z200['latitude'], 
                    (z200['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(1080, 1254, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -148,7 +148,7 @@ for i in range(0, len(z200['step']), 1):
     cs = ax.contourf(z200['longitude'], 
                    z200['latitude'], 
                    (z200['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(1080, 1254, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -158,7 +158,7 @@ for i in range(0, len(z200['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(1080, 1265, 5))
+                 ticks=np.arange(1080, 1260, 5))
     
 
     # Plot title
