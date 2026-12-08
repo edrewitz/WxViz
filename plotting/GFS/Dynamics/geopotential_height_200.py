@@ -15,49 +15,14 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
-import subprocess
-import time
+
 
 from wxdata import gfs_post_processing
+from plotting.tools.git_commit import commit_and_push
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
 
 
-def _commit_and_push(folder_path, commit_message, retries=3):
-    
-    """
-    This function commits graphics to a folder path.
-    
-    Required Arguments:
-    
-    1) folder_path (String) - Path of the directory.
-    
-    2) commit_message (String) - Details on the commit.
-    
-    Optional Arguments: 1
-    
-    1) retries (Integer) - Number of retries. 
-   
-    """
-    subprocess.run(["git", "add", folder_path], check=True)
-
-    # Check if there are staged changes
-    status = subprocess.run(["git", "diff", "--staged", "--quiet"])
-    if status.returncode == 0:
-        return
-
-    subprocess.run(["git", "commit", "-m", commit_message], check=True)
-
-    for attempt in range(retries):
-        # Sync with any commits pushed while plots were generating
-        subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
-        push = subprocess.run(["git", "push", "origin", "main"])
-        if push.returncode == 0:
-            print(f"Pushed: {commit_message}")
-            return
-        time.sleep(2)
-
-    raise RuntimeError(f"Failed to push {commit_message} after {retries} attempts.")
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -65,7 +30,7 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 ### IMAGE PATHS ###
 
 # Global
-target_folder_850_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/850/Global")
+target_folder_200_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/Global")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -74,7 +39,7 @@ now = datetime.now(UTC)
 mpl.rcParams['font.weight'] = 'bold'
 
 # Create our graphics directories
-os.makedirs(target_folder_850_global, exist_ok=True)
+os.makedirs(target_folder_200_global, exist_ok=True)
 
 # Defines our directory where the data is stored
 path_to_data = f"{repo_root}/Data/GFS0P25/PRESSURE/GRIB2"
@@ -96,23 +61,24 @@ ds = gfs_post_processing.primary_gfs_post_processing(path_to_data,
                                                         southern_bound,
                                                         northern_bound)
 
-# Subset the 850mb level
-z850 = ds.sel(isobaricInhPa=850)
+# Subset the 200mb level
+z200 = ds.sel(isobaricInhPa=200)
+
 
 #########################
 ### **GLOBAL DOMAIN** ###
 #########################
 
-#### 850 MB ####
+#### 200 MB ####
 # Clears out old image files if they exist
 try:
-    for file in os.listdir(f"{target_folder_850_global}"):
-        os.remove(f"{target_folder_850_global}/{file}")
+    for file in os.listdir(f"{target_folder_200_global}"):
+        os.remove(f"{target_folder_200_global}/{file}")
 except Exception as e:
     pass
 
 # Create our figure
-for i in range(0, len(z850['step']), 1):
+for i in range(0, len(z200['step']), 1):
     fig = plt.figure(figsize=(12,12))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
@@ -130,11 +96,11 @@ for i in range(0, len(z850['step']), 1):
     ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
     ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
     
-    # 850mb Geopotential Height Contours
-    c = ax.contour(z850['longitude'], 
-                   z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(115, 174, 4), 
+    # 200mb Geopotential Height Contours
+    c = ax.contour(z200['longitude'], 
+                   z200['latitude'], 
+                   (z200['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -142,11 +108,11 @@ for i in range(0, len(z850['step']), 1):
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
     
-    # 850mb Geopotential Height Filled Contours
-    cs = ax.contourf(z850['longitude'], 
-                   z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(115, 174, 4), 
+    # 200mb Geopotential Height Filled Contours
+    cs = ax.contourf(z200['longitude'], 
+                   z200['latitude'], 
+                   (z200['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -156,11 +122,11 @@ for i in range(0, len(z850['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(115, 175, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
-    plt.title(f"GFS 0.25x0.25 DEGREE 850 MB GEOPOTENTIAL HEIGHT", 
+    plt.title(f"GFS 0.25x0.25 DEGREE 200 MB GEOPOTENTIAL HEIGHT", 
                    fontsize=10, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -168,10 +134,10 @@ for i in range(0, len(z850['step']), 1):
                    loc='left')
     
     # Extract our valid time as a datetime object
-    valid_time = pd.to_datetime(z850['valid_time'].values)
+    valid_time = pd.to_datetime(z200['valid_time'].values)
     
     # Gets our new forecast hour (eventhough we are plotting the initial frame)
-    times = z850['step'].values
+    times = z200['step'].values
     forecast_time = valid_time + timedelta(hours=int(times[i]))
     
     # Secondary title for our model runtime
@@ -195,15 +161,15 @@ for i in range(0, len(z850['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
-    fig.savefig(f"{target_folder_850_global}/{filename}", bbox_inches='tight')
+    fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
     
-_commit_and_push(target_folder_850_global, "GFS 850mb Geopotential Height Global Updated")
-    
-print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850_global}")
+commit_and_push(target_folder_200_global, "GFS 200mb Geopotential Height Global Updated")
+
+print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200_global}")
