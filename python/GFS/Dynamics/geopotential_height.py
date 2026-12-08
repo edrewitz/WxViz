@@ -90,7 +90,7 @@ for i in range(0, len(ds['step']), 1):
     # 500mb Geopotential Height Contours
     c = ax.contour(z500['longitude'], 
                    z500['latitude'], 
-                   (z500['geopotential_height'])/10, 
+                   (z500['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -102,7 +102,7 @@ for i in range(0, len(ds['step']), 1):
     # # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(z500['longitude'], 
                    z500['latitude'], 
-                   (z500['geopotential_height'])/10, 
+                   (z500['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
