@@ -55,15 +55,13 @@ geopotential_height="$repo_root/Data/GFS0P25/GPH/GRIB2"
 
 
 ### DOWNLOADS ###
-
-# Geopotential Height - Source Server: Google Cloud
-
 echo "========================================="
 echo "Downloading Data..."
 echo "========================================="
 
+# Geopotential Height - Source Server: Google Cloud
 wxdata-gfs 0p25 latest -lt pressure -v geopotential_height \
--l 500 \
+-l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
 -cdir=$geopotential_height -s google -cd True
 
 ### PYTHON PLOTTING SCRIPTS ###
@@ -74,3 +72,5 @@ echo "========================================="
 
 # Geopotential Height
 python $repo_root/python/GFS/Dynamics/geopotential_height.py
+
+echo "geopotential_height.py - Done"

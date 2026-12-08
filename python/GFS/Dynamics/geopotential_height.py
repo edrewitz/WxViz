@@ -23,11 +23,12 @@ from pathlib import Path
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
 
-# Create paths for where the graphics will save to
-target_folder_500_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/Global")
-target_folder_500_NA = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/North America")
+### IMAGE PATHS ###
 
-target_folder_200 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500")
+# Global
+target_folder_850_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/850/Global")
+target_folder_500_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/Global")
+target_folder_200_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/Global")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -35,15 +36,10 @@ now = datetime.now(UTC)
 # Set all of our text to bold using matplotlib rcParams
 mpl.rcParams['font.weight'] = 'bold'
 
-# Create our graphics directory
+# Create our graphics directories
+os.makedirs(target_folder_850_global, exist_ok=True)
 os.makedirs(target_folder_500_global, exist_ok=True)
-
-# Clears out old image files if they exist
-try:
-    for file in os.listdir(f"{target_folder_500_global}"):
-        os.remove(f"{target_folder_500_global}/{file}")
-except Exception as e:
-    pass
+os.makedirs(target_folder_200_global, exist_ok=True)
 
 # Defines our directory where the data is stored
 path_to_data = f"{repo_root}/Data/GFS0P25/GPH/GRIB2"
@@ -59,12 +55,128 @@ eastern_bound = 180
 southern_bound = -90
 northern_bound = 90
 
-z500 = gfs_post_processing.primary_gfs_post_processing(path_to_data,
+ds = gfs_post_processing.primary_gfs_post_processing(path_to_data,
                                                         western_bound,
                                                         eastern_bound,
                                                         southern_bound,
                                                         northern_bound)
 
+# Subset based on Pressure Levels
+z850 = ds.sel(isobaricInhPa=850)
+z700 = ds.sel(isobaricInhPa=700)
+z500 = ds.sel(isobaricInhPa=500)
+z200 = ds.sel(isobaricInhPa=200)
+z10 = ds.sel(isobaricInhPa=10)
+
+#########################
+### **GLOBAL DOMAIN** ###
+#########################
+
+#### 850 MB ####
+# Clears out old image files if they exist
+try:
+    for file in os.listdir(f"{target_folder_850_global}"):
+        os.remove(f"{target_folder_850_global}/{file}")
+except Exception as e:
+    pass
+
+# Create our figure
+for i in range(0, len(z850['step']), 1):
+    fig = plt.figure(figsize=(12,12))
+    
+    # Create our subplot with a PlateCarree (lat/lon) projection
+    ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
+    
+    # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
+    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
+    
+    # Add our features to the map 
+    # Add our coastlines
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    
+    # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
+    ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
+    ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
+    ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    
+    # 850mb Geopotential Height Contours
+    c = ax.contour(z850['longitude'], 
+                   z850['latitude'], 
+                   (z850['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(115, 174, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black', 
+                   linewidths=0.75)
+    
+    # Contour labels
+    ax.clabel(c, fontsize=6, inline=True)
+    
+    # 850mb Geopotential Height Filled Contours
+    cs = ax.contourf(z850['longitude'], 
+                   z850['latitude'], 
+                   (z850['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(115, 174, 4), 
+                   transform=ccrs.PlateCarree(),
+                   alpha=0.25,
+                   cmap='jet',
+                   extend='both')
+    
+    # Create our colorbar for our filled contours
+    fig.colorbar(cs, 
+                 shrink=0.45, 
+                 pad=0.01,
+                 ticks=np.arange(115, 174, 4))
+    
+
+    # Plot title
+    plt.title(f"GFS 0.25x0.25 DEGREE 850 MB GEOPOTENTIAL HEIGHT", 
+                   fontsize=10, 
+                   fontweight='bold',
+                   bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                   loc='left')
+    
+    # Extract our valid time as a datetime object
+    valid_time = pd.to_datetime(z850['valid_time'].values)
+    
+    # Gets our new forecast hour (eventhough we are plotting the initial frame)
+    times = z850['step'].values
+    forecast_time = valid_time + timedelta(hours=int(times[i]))
+    
+    # Secondary title for our model runtime
+    plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
+                    fontsize=7, 
+                    fontweight='bold',
+                    bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                    loc='right')
+    
+    # Adding my signature on the plot
+    ax.text(0, 
+            -0.001, 
+            f"Plot Created by Eric J. Drewitz at {now.strftime('%m/%d %H:%M')} UTC - Powered by WxData", 
+            transform=ax.transAxes, 
+            fontsize=6, 
+            fontweight='bold', 
+            bbox=dict(boxstyle='round', 
+                    facecolor='bisque'),
+            zorder=15)
+    
+    # Names our file for the forecast hour frame
+    filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
+    
+    # Saves our frame to our graphics directory
+    fig.savefig(f"{target_folder_850_global}/{filename}", bbox_inches='tight')
+    
+print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850_global}")
+
+#### 500 MB ####
+# Clears out old image files if they exist
+try:
+    for file in os.listdir(f"{target_folder_500_global}"):
+        os.remove(f"{target_folder_500_global}/{file}")
+except Exception as e:
+    pass
 
 # Create our figure
 for i in range(0, len(z500['step']), 1):
@@ -97,7 +209,7 @@ for i in range(0, len(z500['step']), 1):
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
     
-    # # 500mb Geopotential Height Filled Contours
+    # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(z500['longitude'], 
                    z500['latitude'], 
                    (z500['geopotential_height'][i, :, :])/10, 
@@ -109,7 +221,7 @@ for i in range(0, len(z500['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.5, 
+                 shrink=0.45, 
                  pad=0.01,
                  ticks=np.arange(480, 604, 4))
     
@@ -145,7 +257,8 @@ for i in range(0, len(z500['step']), 1):
             fontsize=6, 
             fontweight='bold', 
             bbox=dict(boxstyle='round', 
-                    facecolor='bisque'))
+                    facecolor='bisque'),
+            zorder=15)
     
     # Names our file for the forecast hour frame
     filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
@@ -154,3 +267,102 @@ for i in range(0, len(z500['step']), 1):
     fig.savefig(f"{target_folder_500_global}/{filename}", bbox_inches='tight')
     
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500_global}")
+
+
+#### 200 MB ####
+# Clears out old image files if they exist
+try:
+    for file in os.listdir(f"{target_folder_200_global}"):
+        os.remove(f"{target_folder_200_global}/{file}")
+except Exception as e:
+    pass
+
+# Create our figure
+for i in range(0, len(z200['step']), 1):
+    fig = plt.figure(figsize=(12,12))
+    
+    # Create our subplot with a PlateCarree (lat/lon) projection
+    ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
+    
+    # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
+    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
+    
+    # Add our features to the map 
+    # Add our coastlines
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    
+    # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
+    ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
+    ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
+    ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    
+    # 200mb Geopotential Height Contours
+    c = ax.contour(z200['longitude'], 
+                   z200['latitude'], 
+                   (z200['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(1080, 1254, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black', 
+                   linewidths=0.75)
+    
+    # Contour labels
+    ax.clabel(c, fontsize=6, inline=True)
+    
+    # 200mb Geopotential Height Filled Contours
+    cs = ax.contourf(z200['longitude'], 
+                   z200['latitude'], 
+                   (z200['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(1080, 1254, 4), 
+                   transform=ccrs.PlateCarree(),
+                   alpha=0.25,
+                   cmap='jet',
+                   extend='both')
+    
+    # Create our colorbar for our filled contours
+    fig.colorbar(cs, 
+                 shrink=0.45, 
+                 pad=0.01,
+                 ticks=np.arange(1080, 1254, 4))
+    
+
+    # Plot title
+    plt.title(f"GFS 0.25x0.25 DEGREE 200 MB GEOPOTENTIAL HEIGHT", 
+                   fontsize=10, 
+                   fontweight='bold',
+                   bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                   loc='left')
+    
+    # Extract our valid time as a datetime object
+    valid_time = pd.to_datetime(z200['valid_time'].values)
+    
+    # Gets our new forecast hour (eventhough we are plotting the initial frame)
+    times = z200['step'].values
+    forecast_time = valid_time + timedelta(hours=int(times[i]))
+    
+    # Secondary title for our model runtime
+    plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
+                    fontsize=7, 
+                    fontweight='bold',
+                    bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                    loc='right')
+    
+    # Adding my signature on the plot
+    ax.text(0, 
+            -0.001, 
+            f"Plot Created by Eric J. Drewitz at {now.strftime('%m/%d %H:%M')} UTC - Powered by WxData", 
+            transform=ax.transAxes, 
+            fontsize=6, 
+            fontweight='bold', 
+            bbox=dict(boxstyle='round', 
+                    facecolor='bisque'),
+            zorder=15)
+    
+    # Names our file for the forecast hour frame
+    filename = f"{forecast_time.strftime('%m%d%Y%H')}.png"
+    
+    # Saves our frame to our graphics directory
+    fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
+    
+print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200_global}")
