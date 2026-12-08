@@ -51,7 +51,7 @@ echo "========================================="
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 # GFS 0.25x0.25 Degree Geopotential Height Data Directory
-geopotential_height="$repo_root/Data/GFS0P25/PRESSURE/GRIB2"
+gfs_pressure_fields="$repo_root/Data/GFS0P25/PRESSURE/GRIB2"
 
 
 ### DOWNLOADS ###
@@ -62,4 +62,4 @@ echo "========================================="
 # Geopotential Height - Source Server: Google Cloud
 wxdata-gfs 0p25 latest -lt pressure -v geopotential_height \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
--cdir=$geopotential_height -s google -cd True --process False
+-cdir=$gfs_pressure_fields -s google -cd True --process False
