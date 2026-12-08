@@ -22,7 +22,7 @@ jobs:
         run: find . -maxdepth 3 -not -path '*/.*'
 
       - name: Run GFS download script
-        run: bash WxViz/scripts/download_gfs.sh
+        run: bash scripts/download_gfs.sh
 
       - name: Commit and push updated data
         run: |
