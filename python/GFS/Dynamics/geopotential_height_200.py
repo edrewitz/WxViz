@@ -196,7 +196,12 @@ for i in range(0, len(z200['step']), 1):
             zorder=15)
     
     # Filename
-    filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+    if i < 10:
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+    elif i >= 10 and i < 100:
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+    else:
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
