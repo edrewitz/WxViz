@@ -18,6 +18,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: List repository files
+        run: find . -maxdepth 3 -not -path '*/.*'
+
       - name: Run GFS download script
         run: bash WxViz/scripts/download_gfs.sh
 
