@@ -1,3 +1,4 @@
+# GFS Download Workflow
 name: Download GFS Data
 
 on:
