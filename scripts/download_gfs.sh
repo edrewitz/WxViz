@@ -8,7 +8,7 @@
 set -e
 
 # Define environment name
-ENV_NAME="gfs_pressure"
+ENV_NAME="gfs"
 current_dir=$(pwd)
 
 echo "========================================="

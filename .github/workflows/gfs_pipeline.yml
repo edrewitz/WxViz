@@ -76,8 +76,8 @@ jobs:
       - name: Create environment & run 850mb Python script
         shell: bash -l {0}
         run: |
-          conda create -n gfs_pressure python=3.13 -y
-          conda activate gfs_pressure
+          conda create -n gfs python=3.13 -y
+          conda activate gfs
           pip install wxdata
           python python/GFS/Dynamics/geopotential_height_850.py
 
@@ -109,8 +109,8 @@ jobs:
       - name: Create environment & run 500mb Python script
         shell: bash -l {0}
         run: |
-          conda create -n gfs_pressure python=3.13 -y
-          conda activate gfs_pressure
+          conda create -n gfs python=3.13 -y
+          conda activate gfs
           pip install wxdata
           python python/GFS/Dynamics/geopotential_height_500.py
 
@@ -142,7 +142,7 @@ jobs:
       - name: Create environment & run 200mb Python script
         shell: bash -l {0}
         run: |
-          conda create -n gfs_pressure python=3.13 -y
-          conda activate gfs_pressure
+          conda create -n gfs python=3.13 -y
+          conda activate gfs
           pip install wxdata
           python python/GFS/Dynamics/geopotential_height_200.py
