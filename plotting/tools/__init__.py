@@ -1,1 +1,0 @@
-from plotting.tools.git_commit import commit_and_push

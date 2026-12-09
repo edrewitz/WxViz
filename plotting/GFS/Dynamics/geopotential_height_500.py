@@ -17,10 +17,12 @@ import numpy as np
 import pandas as pd
 
 
-from wxdata import gfs_post_processing
-from plotting.tools.git_commit import commit_and_push
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
+from wxdata import(
+    gfs_post_processing,
+    commit_and_push
+)
 
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
