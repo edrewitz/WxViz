@@ -3,8 +3,8 @@ name: GFS Pipeline Workflow
 
 on:
   schedule:
-    # Triggers 23 minutes after 00z, 06z, 12z and 18z.
-    - cron: '0 6,12,18,01 * * *'
+    # Runs at 04:23, 10:23, 16:23, and 22:23 UTC (8:23 PM, 2:23 AM, 8:23 AM, 2:23 PM PST)
+    - cron: '23 0,6,12,18 * * *'
   workflow_dispatch:
 
 permissions:
