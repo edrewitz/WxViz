@@ -45,7 +45,7 @@ jobs:
           retention-days: 1
 
   # Job 2: Plot 850mb heights
-  plot_850mb:
+  plot_850mb_gph_global:
     needs: download_gfs
     runs-on: ubuntu-latest
     steps:
@@ -75,11 +75,11 @@ jobs:
           conda create -n gfs python=3.13 -y
           conda activate gfs
           pip install wxdata
-          python plotting/GFS/Dynamics/geopotential_height_850.py
+          python plotting/GFS/Dynamics/Geopotential Height/Global/geopotential_height_850_global.py
 
   # Job 3: Plot 500mb heights
-  plot_500mb:
-    needs: plot_850mb
+  plot_500mb_gph_global:
+    needs: plot_850mb_gph_global
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -108,11 +108,11 @@ jobs:
           conda create -n gfs python=3.13 -y
           conda activate gfs
           pip install wxdata
-          python plotting/GFS/Dynamics/geopotential_height_500.py
+          python plotting/GFS/Dynamics/Geopotential Height/Global/geopotential_height_500_global.py
 
   # Job 4: Plot 200mb heights
-  plot_200mb:
-    needs: plot_500mb
+  plot_200mb_gph_global:
+    needs: plot_500mb_gph_global
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -141,4 +141,70 @@ jobs:
           conda create -n gfs python=3.13 -y
           conda activate gfs
           pip install wxdata
-          python plotting/GFS/Dynamics/geopotential_height_200.py
+          python plotting/GFS/Dynamics/Geopotential Height/Global/geopotential_height_200_global.py
+
+  # Job 5: Plot 500mb heights
+  plot_500mb_gph_north_america:
+    needs: plot_200mb_gph_global
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download GFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: gfs-pressure-data
+          path: Data/GFS0P25/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n gfs python=3.13 -y
+          conda activate gfs
+          pip install wxdata
+          python plotting/GFS/Dynamics/Geopotential Height/North America/geopotential_height_500_na.py
+
+  # Job 5: Plot 500mb heights
+  plot_500mb_gph_conus:
+    needs: plot_500mb_gph_north_america
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download GFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: gfs-pressure-data
+          path: Data/GFS0P25/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n gfs python=3.13 -y
+          conda activate gfs
+          pip install wxdata
+          python plotting/GFS/Dynamics/Geopotential Height/CONUS/geopotential_height_500_conus.py
