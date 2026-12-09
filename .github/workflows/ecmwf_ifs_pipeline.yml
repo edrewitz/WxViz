@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  # Job 1: Download GFS pressure data via shell script
+  # Job 1: Download ECMWF IFS pressure data via shell script
   download_ecmwf_ifs:
     runs-on: ubuntu-latest
     steps:
@@ -36,7 +36,7 @@ jobs:
           sed -i 's/\r$//' scripts/download_ecmwf_ifs.sh
           bash -x scripts/download_ecmwf_ifs.sh
 
-      # Pass downloaded GFS data files to the plotting jobs (does not push to repo)
+      # Pass downloaded ECMWF IFS data files to the plotting jobs (does not push to repo)
       - name: Upload downloaded ECMWF IFS data
         uses: actions/upload-artifact@v7
         with:

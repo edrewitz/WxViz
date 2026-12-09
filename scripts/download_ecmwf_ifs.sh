@@ -50,7 +50,7 @@ echo "========================================="
 # GitHub Repository Workspace
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
-# GFS 0.25x0.25 Degree Geopotential Height Data Directory
+# ECMWF IFS Geopotential Height Data Directory
 ifs_pressure_fields="$repo_root/Data/ECMWF_IFS/PRESSURE/GRIB2"
 
 
@@ -62,4 +62,7 @@ echo "========================================="
 # Pressure Fields - Source Server: Google Cloud
 wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 \
--cdir=$ifs_pressure_fields -s google -cd True --process False
+-cdir "$ifs_pressure_fields" -s google -cd True --process False
+
+echo "=== Searching for downloaded files ==="
+find "$repo_root" "$HOME" -maxdepth 6 \( -iname "*grib*" -o -iname "*ecmwf*" \) 2>/dev/null
