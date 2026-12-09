@@ -1,0 +1,210 @@
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow
+name: ECMWF IFS Pipeline Workflow
+
+on:
+  schedule:
+    # Triggers 23 minutes after 00z, 06z, 12z and 18z.
+    - cron: '0 6,12,18,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # Job 1: Download GFS pressure data via shell script
+  download_ecmwf_ifs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Run ECMWF IFS download shell script
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/download_ecmwf_ifs.sh
+          bash -x scripts/download_ecmwf_ifs.sh
+
+      # Pass downloaded ECMWF IFS data files to the plotting jobs (does not push to repo)
+      - name: Upload downloaded ECMWF IFS data
+        uses: actions/upload-artifact@v7
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2/
+          retention-days: 1
+
+  # Job 2: Plot 850mb heights
+  plot_850mb_gph_global:
+    needs: download_ecmwf_ifs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download ECMWF IFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 850mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n ecmwf_ifs python=3.13 -y
+          conda activate ecmwf_ifs
+          pip install wxdata
+          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_850_global.py
+
+  # Job 3: Plot 500mb heights
+  plot_500mb_gph_global:
+    needs: plot_850mb_gph_global
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download ECMWF IFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n ecmwf_ifs python=3.13 -y
+          conda activate ecmwf_ifs
+          pip install wxdata
+          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_500_global.py
+
+  # Job 4: Plot 200mb heights
+  plot_200mb_gph_global:
+    needs: plot_500mb_gph_global
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download ECMWF IFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 200mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n ecmwf_ifs python=3.13 -y
+          conda activate ecmwf_ifs
+          pip install wxdata
+          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_200_global.py
+
+  # Job 5: Plot 500mb heights
+  plot_500mb_gph_north_america:
+    needs: plot_200mb_gph_global
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download ECMWF IFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/GFS0P25/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n ecmwf_ifs python=3.13 -y
+          conda activate ecmwf_ifs
+          pip install wxdata
+          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/North_America/geopotential_height_500_na.py
+
+  # Job 5: Plot 500mb heights
+  plot_500mb_gph_conus:
+    needs: plot_500mb_gph_north_america
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+      - name: Download ECMWF IFS data artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ecmwf-ifs-pressure-data
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Create environment & run 500mb Python script
+        shell: bash -l {0}
+        run: |
+          conda create -n ecmwf_ifs python=3.13 -y
+          conda activate ecmwf_ifs
+          pip install wxdata
+          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/CONUS/geopotential_height_500_conus.py
