@@ -160,7 +160,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: ecmwf-ifs-pressure-data
-          path: Data/GFS0P25/PRESSURE/GRIB2
+          path: Data/ECMWF_IFS/PRESSURE/GRIB2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v4
