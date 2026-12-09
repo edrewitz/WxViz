@@ -74,7 +74,7 @@ jobs:
         run: |
           conda create -n ecmwf_ifs python=3.13 -y
           conda activate ecmwf_ifs
-          pip install wxdata
+          pip install git+"https://github.com/edrewitz/WxData.git"
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_850_global.py
 
   # Job 3: Plot 500mb heights
@@ -107,7 +107,7 @@ jobs:
         run: |
           conda create -n ecmwf_ifs python=3.13 -y
           conda activate ecmwf_ifs
-          pip install wxdata
+          pip install git+"https://github.com/edrewitz/WxData.git"
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_500_global.py
 
   # Job 4: Plot 200mb heights
@@ -140,7 +140,7 @@ jobs:
         run: |
           conda create -n ecmwf_ifs python=3.13 -y
           conda activate ecmwf_ifs
-          pip install wxdata
+          pip install git+"https://github.com/edrewitz/WxData.git"
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_200_global.py
 
   # Job 5: Plot 500mb heights
@@ -173,7 +173,7 @@ jobs:
         run: |
           conda create -n ecmwf_ifs python=3.13 -y
           conda activate ecmwf_ifs
-          pip install wxdata
+          pip install git+"https://github.com/edrewitz/WxData.git"
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/North_America/geopotential_height_500_na.py
 
   # Job 5: Plot 500mb heights
@@ -206,5 +206,5 @@ jobs:
         run: |
           conda create -n ecmwf_ifs python=3.13 -y
           conda activate ecmwf_ifs
-          pip install wxdata
+          pip install git+"https://github.com/edrewitz/WxData.git"
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/CONUS/geopotential_height_500_conus.py
