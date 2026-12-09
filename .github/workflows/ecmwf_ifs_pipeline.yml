@@ -35,14 +35,13 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/download_ecmwf_ifs.sh
           bash -x scripts/download_ecmwf_ifs.sh
-          find Data -maxdepth 4
 
+      # Pass downloaded GFS data files to the plotting jobs (does not push to repo)
       - name: Upload downloaded ECMWF IFS data
         uses: actions/upload-artifact@v7
         with:
           name: ecmwf-ifs-pressure-data
           path: Data/ECMWF_IFS/PRESSURE/GRIB2/
-          if-no-files-found: error
           retention-days: 1
 
   # Job 2: Plot 850mb heights

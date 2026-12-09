@@ -62,4 +62,4 @@ echo "========================================="
 # Pressure Fields - Source Server: Google Cloud
 wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 \
--cdir "$ifs_pressure_fields" -s google -cd True --process False
+-cdir=$ifs_pressure_fields -s google -cd True --process False
