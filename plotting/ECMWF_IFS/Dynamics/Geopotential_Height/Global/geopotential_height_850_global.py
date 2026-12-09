@@ -58,8 +58,8 @@ northern_bound = 90
 ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
                                                         western_bound,
                                                         eastern_bound,
-                                                        southern_bound,
-                                                        northern_bound)
+                                                        northern_bound,
+                                                        southern_bound)
 
 # Subset the 850mb level
 z850 = ds.sel(isobaricInhPa=850)
