@@ -96,6 +96,14 @@ for i in range(0, len(z500['step']), 1):
     ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
     ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
     ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    ax.add_feature(cfeature.STATES, edgecolor='black', linewidth=0.5, zorder=5)
+    province_boundaries = cfeature.NaturalEarthFeature(
+        category="cultural",
+        name="admin_1_states_provinces_lines",
+        scale="50m",
+        facecolor="none",
+        edgecolor="black",
+    )
     
     # 500mb Geopotential Height Contours
     c = ax.contour(z500['longitude'], 
