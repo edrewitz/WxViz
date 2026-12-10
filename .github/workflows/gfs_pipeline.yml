@@ -1,4 +1,4 @@
-# Global Forecast System (GFS) Pipeline Workflow
+# Global Forecast System Pipeline Workflow
 name: GFS Pipeline Workflow
 
 on:
