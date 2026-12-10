@@ -2,9 +2,6 @@
 name: ECMWF IFS Pipeline Workflow
 
 on:
-  schedule:
-    # Triggers 30 minutes after 00z, 06z, 12z and 18z.
-    - cron: '24 4,10,16,22 * * *'
   workflow_dispatch:
 
 permissions:
