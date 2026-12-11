@@ -64,9 +64,7 @@ echo "========================================="
 # Surface Fields - Source Server: ECMWF Open-Data
 wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vorticity -v relative_humidity -v temperature -v u-component_of_wind -v v-component_of_wind \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 \
--cdir=$ifs_pressure_fields -s google -cd True --process False 
-
-
+-cdir=$ifs_pressure_fields -s google -cd True --process False &
 wxdata-ecmwf ifs latest -t d -lt surface \
 -v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure \ 
 -cdir=$ifs_surface_fields -s ecmwf -cd True --process False
