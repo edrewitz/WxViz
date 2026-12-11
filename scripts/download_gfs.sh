@@ -65,7 +65,7 @@ echo "========================================="
 # Surface Fields - Source Server: NCEP/NOMADS
 # Downloads are in parallel - We can have 2 parallel downloads at once given we have 2 cores per repository for each job. 
 wxdata-gfs 0p25 latest -lt pressure \
--v geopotential_height - v absolute_vorticity -v relative_humidity -v temperature -v u-component_of_wind -v v-component_of_wind\
+-v geopotential_height -v absolute_vorticity -v relative_humidity -v temperature -v u-component_of_wind -v v-component_of_wind \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
 -cdir=$gfs_pressure_fields -s google -cd True --process False &
 wxdata-gfs 0p25 latest -lt surface \
