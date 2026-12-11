@@ -72,6 +72,8 @@ wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vor
 
 #wait
 
+rm -rf "$ifs_pressure_fields/"
+
 mkdir -p "$ifs_pressure_fields"
 mv "$repo_root/ECMWF/IFS/DETERMINISTIC/"*.grib2 "$ifs_pressure_fields/"
 
