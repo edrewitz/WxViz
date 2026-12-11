@@ -51,8 +51,8 @@ echo "========================================="
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 # ECMWF IFS Geopotential Height Data Directory
-ifs_pressure_fields="$repo_root/ECMWF_IFS/PRESSURE/GRIB2"
-ifs_surface_fields="$repo_root/ECMWF_IFS/SURFACE/GRIB2"
+ifs_pressure_fields="$repo_root/Data/ECMWF_IFS/PRESSURE/GRIB2"
+ifs_surface_fields="$repo_root/Data/ECMWF_IFS/SURFACE/GRIB2"
 
 
 ### DOWNLOADS ###
@@ -62,9 +62,9 @@ echo "========================================="
 
 # Pressure Fields - Source Server: Google Cloud
 # Surface Fields - Source Server: ECMWF Open-Data
-wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vorticity -v relative_humidity -v temperature -v u-wind_component -v v-wind_component -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -cdir "Data/ECMWF_IFS/PRESSURE/GRIB2" -s google -cd True --process False 
+wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vorticity -v relative_humidity -v temperature -v u-wind_component -v v-wind_component -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -cdir=$ifs_pressure_fields -s google -cd True --process False 
 
-wxdata-ecmwf ifs latest -t d -lt surface -v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure -v 10-meter_u-wind_component -v 10-meter_v-wind_component -cdir "Data/ECMWF_IFS/SURFACE/GRIB2" -s google -cd True --process False
+wxdata-ecmwf ifs latest -t d -lt surface -v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure -v 10-meter_u-wind_component -v 10-meter_v-wind_component -cdir=$ifs_surface_fields -s google -cd True --process False
 
 echo "Searching for .grib2 files..."
 
