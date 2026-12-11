@@ -68,7 +68,7 @@ wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vor
 
 
 wxdata-ecmwf ifs latest -t d -lt surface \
--v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure -v 10-meter_u-wind_component -v 10-meter_v-wind_component \ 
+-v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure \ 
 -cdir=$ifs_surface_fields -s ecmwf -cd True --process False
 
 wait
