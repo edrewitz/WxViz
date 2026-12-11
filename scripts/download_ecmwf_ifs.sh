@@ -66,10 +66,11 @@ wxdata-ecmwf ifs latest -t d -lt pressure -v geopotential_height -v relative_vor
 
 wxdata-ecmwf ifs latest -t d -lt surface -v 2-meter_temperature -v 2-meter_dewpoint_temperature -v total_precipitation_rate -v mean_sea_level_pressure -v surface_pressure -v 10-meter_u-wind_component -v 10-meter_v-wind_component -cdir=$ifs_surface_fields -s google -cd True --process False
 
-echo "--- Pressure Data Files ---"
-realpath "$ifs_pressure_fields"
-ls -la "$ifs_pressure_fields"
+echo "Searching for .grib2 files..."
 
-echo "--- Surface Data Files ---"
-realpath "$ifs_surface_fields"
-ls -la "$ifs_surface_fields"
+# Print each full file path
+find "$PWD" "$HOME" /tmp -type f -name "*.grib2" 2>/dev/null
+
+# Print only the unique parent directories (for upload-artifact)
+echo "--- Unique Directories ---"
+find "$PWD" "$HOME" /tmp -type f -name "*.grib2" -exec dirname {} + 2>/dev/null | sort -u
