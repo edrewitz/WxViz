@@ -51,8 +51,8 @@ echo "========================================="
 repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 # ECMWF IFS Geopotential Height Data Directory
-ifs_pressure_fields="$repo_root/Data/ECMWF_IFS/PRESSURE/GRIB2"
-ifs_surface_fields="$repo_root/Data/ECMWF_IFS/SURFACE/GRIB2"
+ifs_pressure_fields="$repo_root/ECMWF_IFS/PRESSURE/GRIB2"
+ifs_surface_fields="$repo_root/ECMWF_IFS/SURFACE/GRIB2"
 
 
 ### DOWNLOADS ###
