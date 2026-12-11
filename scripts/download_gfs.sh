@@ -74,10 +74,8 @@ wxdata-gfs 0p25 latest -lt surface \
 wait
 
 # Height Above Ground Fields - Source Server: Amazon Web Services [2m] and Google Cloud [10m]
-wxdata-gfs 0p25 latest -lt height_above_ground -l 2 \
--v temperature -v dew_point -v relative_humidity -cdir=$gfs_2m_height_fields -s aws -cd True --process False 
-#wxdata-gfs 0p25 latest -lt height_above_ground -l 10 \ 
-#-v u-component_of_wind -v v-component_of_wind -cdir=$gfs_10m_height_fields -s google -cd True --process False
+wxdata-gfs 0p25 latest -lt height_above_ground -l 2 -v temperature -v dew_point -v relative_humidity -cdir=$gfs_2m_height_fields -s aws -cd True --process False &
+wxdata-gfs 0p25 latest -lt height_above_ground -l 10 -v u-component_of_wind -v v-component_of_wind -cdir=$gfs_10m_height_fields -s google -cd True --process False
 
 #wait
 
