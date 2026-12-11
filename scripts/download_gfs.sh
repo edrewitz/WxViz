@@ -67,7 +67,7 @@ echo "========================================="
 wxdata-gfs 0p25 latest -lt pressure \
 -v geopotential_height -v absolute_vorticity -v relative_humidity -v temperature -v u-component_of_wind -v v-component_of_wind \
 -l 1000 -l 925 -l 850 -l 700 -l 500 -l 300 -l 250 -l 200 -l 100 -l 50 -l 10 \
--cdir=$gfs_pressure_fields -s google -cd True --process False &
+-cdir=$gfs_pressure_fields -s google -cd True --process False & 
 wxdata-gfs 0p25 latest -lt surface \
 -v pressure -v precipitation_rate -cdir=$gfs_surface_fields -s noaa -cd True --process False
 
@@ -75,11 +75,11 @@ wait
 
 # Height Above Ground Fields - Source Server: Amazon Web Services [2m] and Google Cloud [10m]
 wxdata-gfs 0p25 latest -lt height_above_ground -l 2 \
--v temperature -v dew_point -v relative_humidity -cdir=$gfs_2m_height_fields -s aws -cd True --process False &
-wxdata-gfs 0p25 latest -lt height_above_ground -l 10 \ 
--v u-component_of_wind -v v-component_of_wind -cdir=$gfs_10m_height_fields -s google -cd True --process False
+-v temperature -v dew_point -v relative_humidity -cdir=$gfs_2m_height_fields -s aws -cd True --process False 
+#wxdata-gfs 0p25 latest -lt height_above_ground -l 10 \ 
+#-v u-component_of_wind -v v-component_of_wind -cdir=$gfs_10m_height_fields -s google -cd True --process False
 
-wait
+#wait
 
 echo "========================================="
 echo "GFS0P25 Download Complete"
