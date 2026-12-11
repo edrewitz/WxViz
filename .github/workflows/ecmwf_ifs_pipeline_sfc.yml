@@ -1,0 +1,43 @@
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow
+name: ECMWF IFS Surface Pipeline Workflow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # Job 1: Download ECMWF IFS pressure data via shell script
+  download_ecmwf_ifs_sfc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Run ECMWF IFS download shell script
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/download_ecmwf_ifs_surface.sh
+          bash -x scripts/download_ecmwf_ifs_surface.sh
+
+      # Pass downloaded ECMWF IFS data files to the plotting jobs (does not push to repo)
+      - name: Upload downloaded ECMWF IFS data
+        uses: actions/upload-artifact@v7
+        with:
+          name: ecmwf-ifs-surface-data
+          path: Data/ECMWF_IFS/SURFACE/GRIB2/
+          retention-days: 1
+

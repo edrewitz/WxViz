@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This file is the pipeline for all Global Forecast System (GFS) Processes
+# This file is the pipeline for all ECMWF IFS Processes
 
 # This script is written and maintained by Eric J. Drewitz
 
