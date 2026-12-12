@@ -24,6 +24,18 @@ from wxdata import(
     commit_and_push
 )
 
+import sys
+import xarray as xr
+import dask
+import cfgrib
+import eccodes
+
+print("Python:", sys.version)
+print("xarray:", xr.__version__)
+print("dask:", dask.__version__)
+print("cfgrib:", cfgrib.__version__)
+print("eccodes:", eccodes.__version__)
+
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
 
