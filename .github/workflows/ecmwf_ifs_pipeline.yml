@@ -34,18 +34,20 @@ jobs:
           bash -x scripts/download_ecmwf_ifs.sh
 
       # Pass downloaded ECMWF IFS data files to the plotting jobs (does not push to repo)
-      - name: Upload downloaded ECMWF IFS Pressure data
-        uses: actions/upload-artifact@v7
+      - name: Upload ECMWF IFS Pressure Data
+        uses: actions/upload-artifact@v4
         with:
           name: ecmwf-ifs-pressure-data
           path: Data/ECMWF_IFS/PRESSURE/GRIB2/
+          if-no-files-found: error
           retention-days: 1
 
-      - name: Upload downloaded ECMWF IFS Surface data
-        uses: actions/upload-artifact@v7
+      - name: Upload ECMWF IFS Surface Data
+        uses: actions/upload-artifact@v4
         with:
           name: ecmwf-ifs-surface-data
           path: Data/ECMWF_IFS/SURFACE/GRIB2/
+          if-no-files-found: error
           retention-days: 1
 
   # Job 2: Plot 850mb heights
