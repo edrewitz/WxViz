@@ -65,9 +65,6 @@ ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
 #z850 = ds.sel(isobaricInhPa=850)
 z850 = ds.sel(isobaricInhPa=850)
 
-print(z850['longitude'].values)
-print(z850['latitude'].values)
-
 #########################
 ### **GLOBAL DOMAIN** ###
 #########################
