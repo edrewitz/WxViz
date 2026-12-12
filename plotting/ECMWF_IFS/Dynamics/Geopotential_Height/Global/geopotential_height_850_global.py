@@ -63,7 +63,7 @@ ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
 
 # Subset the 850mb level
 #z850 = ds.sel(isobaricInhPa=850)
-z850 = ds.sel(isobaricInhPa=850, longitude=slice(-179.75, 179.75)).compute()
+z850 = ds.sel(isobaricInhPa=850)
 
 #########################
 ### **GLOBAL DOMAIN** ###
