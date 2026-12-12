@@ -38,7 +38,7 @@ pip uninstall wxdata
 echo "========================================="
 echo "Installing wxdata package..."
 echo "========================================="
-pip install wxdata
+pip install wxdata --no-cache-dir
 
 echo "========================================="
 echo "Setup complete! Environment '$ENV_NAME' is ready."

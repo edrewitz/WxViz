@@ -71,7 +71,7 @@ jobs:
         run: |
           conda create -n gfs python=3.13 -y
           conda activate gfs
-          pip install wxdata
+          pip install wxdata --no-cache-dir
           python plotting/GFS/Dynamics/Geopotential_Height/Global/geopotential_height_850_global.py
 
   # Job 3: Plot 500mb global heights
@@ -104,7 +104,7 @@ jobs:
         run: |
           conda create -n gfs python=3.13 -y
           conda activate gfs
-          pip install wxdata
+          pip install wxdata --no-cache-dir
           python plotting/GFS/Dynamics/Geopotential_Height/Global/geopotential_height_500_global.py
 
   # Job 4: Plot 200mb global heights
@@ -137,7 +137,7 @@ jobs:
         run: |
           conda create -n gfs python=3.13 -y
           conda activate gfs
-          pip install wxdata
+          pip install wxdata --no-cache-dir
           python plotting/GFS/Dynamics/Geopotential_Height/Global/geopotential_height_200_global.py
 
   # Job 5: Plot 500mb North America heights
@@ -170,7 +170,7 @@ jobs:
         run: |
           conda create -n gfs python=3.13 -y
           conda activate gfs
-          pip install wxdata
+          pip install wxdata --no-cache-dir
           python plotting/GFS/Dynamics/Geopotential_Height/North_America/geopotential_height_500_na.py
 
   # Job 6: Plot 500mb CONUS heights
@@ -203,5 +203,5 @@ jobs:
         run: |
           conda create -n gfs python=3.13 -y
           conda activate gfs
-          pip install wxdata
+          pip install wxdata --no-cache-dir
           python plotting/GFS/Dynamics/Geopotential_Height/CONUS/geopotential_height_500_conus.py
