@@ -42,14 +42,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: Upload ECMWF IFS Surface Data
-        uses: actions/upload-artifact@v4
-        with:
-          name: ecmwf-ifs-surface-data
-          path: Data/ECMWF_IFS/SURFACE/GRIB2/
-          if-no-files-found: error
-          retention-days: 1
-
   # Job 2: Plot 850mb heights
   plot_850mb_gph_global:
     needs: download_ecmwf_ifs
