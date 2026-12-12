@@ -100,9 +100,9 @@ for i in range(0, len(z850['step']), 1):
     ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
     
     # 850mb Geopotential Height Contours
-    c = ax.contour(z850['longitude'], 
-                   z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(z850['longitude'].values, 
+                   z850['latitude'].values, 
+                   (z850['geopotential_height'][i, :, :].values)/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -113,9 +113,9 @@ for i in range(0, len(z850['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850mb Geopotential Height Filled Contours
-    cs = ax.contourf(z850['longitude'], 
-                   z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :])/10, 
+    cs = ax.contourf(z850['longitude'].values, 
+                   z850['latitude'].values, 
+                   (z850['geopotential_height'][i, :, :].values)/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
