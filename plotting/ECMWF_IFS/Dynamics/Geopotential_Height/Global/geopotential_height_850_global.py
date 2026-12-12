@@ -62,7 +62,7 @@ ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
                                                         southern_bound)
 
 # Subset the 850mb level
-z850 = ds.sel(isobaricInhPa=850).sortby("latitude")
+z850 = ds.sel(isobaricInhPa=850)
 
 #########################
 ### **GLOBAL DOMAIN** ###
@@ -102,7 +102,8 @@ for i in range(0, len(z850['step']), 1):
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
-                   linewidths=0.75)
+                   linewidths=0.75,
+                   zorder=3)
     
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
@@ -115,7 +116,8 @@ for i in range(0, len(z850['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
-                   extend='both')
+                   extend='both',
+                   zorder=2)
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
