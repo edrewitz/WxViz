@@ -64,6 +64,22 @@ ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
 # Subset the 850mb level
 z850 = ds.sel(isobaricInhPa=850)
 
+print(ds['geopotential_height'])
+
+print("FULL DATASET")
+print("Min:", np.nanmin(ds['geopotential_height'].values))
+print("Max:", np.nanmax(ds['geopotential_height'].values))
+print("NaNs:", np.isnan(ds['geopotential_height'].values).sum())
+
+print()
+
+print("850 MB")
+print(z850['geopotential_height'])
+
+print("Min:", np.nanmin(z850['geopotential_height'].values))
+print("Max:", np.nanmax(z850['geopotential_height'].values))
+print("NaNs:", np.isnan(z850['geopotential_height'].values).sum())
+
 #########################
 ### **GLOBAL DOMAIN** ###
 #########################
@@ -95,19 +111,11 @@ for i in range(0, len(z850['step']), 1):
     ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
     ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
     
-    field = (z850['geopotential_height'][i, :, :])/10
-
-    print(f"Frame {i}")
-    print(field.dims)
-    print(field.shape)
-    print("Min:", np.nanmin(field.values))
-    print("Max:", np.nanmax(field.values))
-    print("NaNs:", np.isnan(field.values).sum())
     
     # 850mb Geopotential Height Contours
     c = ax.contour(z850['longitude'], 
                    z850['latitude'], 
-                   field, 
+                   z850['geopotential_height'][i, :, :], 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -119,7 +127,7 @@ for i in range(0, len(z850['step']), 1):
     # 850mb Geopotential Height Filled Contours
     cs = ax.contourf(z850['longitude'], 
                    z850['latitude'], 
-                   field, 
+                   z850['geopotential_height'][i, :, :], 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
