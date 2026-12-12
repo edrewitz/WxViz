@@ -172,6 +172,8 @@ for i in range(0, len(z200['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200_global}/{filename}", bbox_inches='tight')
     
+    plt.close(fig)
+    
 commit_and_push(target_folder_200_global, "GFS 200mb Geopotential Height Global Updated")
 
 print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200_global}")

@@ -179,6 +179,8 @@ for i in range(0, len(z500['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_500_conus}/{filename}", bbox_inches='tight')
     
+    plt.close(fig)
+    
 commit_and_push(target_folder_500_conus, "ECMWF IFS 500mb Geopotential Height CONUS Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height CONUS Saved To: f:{target_folder_500_conus}")
