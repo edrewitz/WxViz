@@ -47,10 +47,7 @@ echo "========================================="
 
 ### PATHS ###
 
-# GitHub Repository Workspace
-repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-
-cd "$repo_root"
+cd ..
 
 python plotting/ECMWF_IFS/Global/geopotential_height.py
 python plotting/ECMWF_IFS/North_America/geopotential_height.py

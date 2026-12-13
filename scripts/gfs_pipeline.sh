@@ -45,11 +45,7 @@ echo "Setup complete! Environment '$ENV_NAME' is ready."
 echo "To use it in your terminal, run: conda activate $ENV_NAME"
 echo "========================================="
 
-# GitHub Repository Workspace
-repo_root="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-
-# Go to repository top directory for our python calls
-cd "$repo_root"
+cd ..
 
 ### Running Python Scripts ###
 
