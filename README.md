@@ -3,7 +3,7 @@
 
 ***(C) Eric J. Drewitz 2026***
 
-#### Data Pipeline Status
+#### Model Data Pipeline Status
 
 [![GFS Pipeline Workflow](https://github.com/edrewitz/WxViz/actions/workflows/gfs_pipeline.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/gfs_pipeline.yml)
 
