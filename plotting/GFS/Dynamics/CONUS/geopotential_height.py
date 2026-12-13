@@ -29,9 +29,9 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 ### IMAGE PATHS ###
 
-target_folder_850 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/850/North America")
-target_folder_500 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/North America")
-target_folder_200 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/North America")
+target_folder_850 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/850/CONUS")
+target_folder_500 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/CONUS")
+target_folder_200 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/CONUS")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -44,30 +44,44 @@ os.makedirs(target_folder_850, exist_ok=True)
 os.makedirs(target_folder_500, exist_ok=True)
 os.makedirs(target_folder_200, exist_ok=True)
 
-####################################################
-#### DOWNLOAD GFS 0.25x0.25 GEOPOTENTIAL HEIGHT ####
-####################################################
+#####################################################
+#### DOWNLOAD GFS 0.25x0.25 UPPER LEVEL DYNAMICS ####
+#####################################################
 
 ### SOURCE: NCEP/NOMADS ###
 
 # Ingest our data
-# Western Bound = -180 (180°W)
-# Eastern Bound = -40 (40°W)
+# Western Bound = -130 (130°W)
+# Eastern Bound = -65 (65°W)
 # Southern Bound = 20 (20°N)
-# Northern Bound = 85 (85°N)
+# Northern Bound = 50 (50°N)
 
-western_bound = -180
-eastern_bound = -40
+western_bound = -130
+eastern_bound = -65
 southern_bound = 20
-northern_bound = 85
+northern_bound = 50
 
-ds = gfs_0p25(variables=['geopotential height'],
-              levels=[850, 500, 200],
+ds = gfs_0p25(variables=['geopotential height',
+                         'absolute vorticity',
+                         'temperature',
+                         'relative humidity',
+                         'u-component of wind',
+                         'v-component of wind',
+                         'vertical velocity (pressure)'],
+              levels=[1000, 
+                      925, 
+                      850, 
+                      700, 
+                      500, 
+                      300, 
+                      250, 
+                      200,
+                      10],
               western_bound=western_bound,
               eastern_bound=eastern_bound,
               southern_bound=southern_bound,
               northern_bound=northern_bound,
-              custom_directory=f"{repo_root}/GFS/GPH")
+              custom_directory=f"{repo_root}/GFS/PRESSURE")
 
 # Subset data by pressure level
 z850 = ds.sel(isobaricInhPa=850)
@@ -94,7 +108,7 @@ for i in range(0, len(z850['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -208,9 +222,9 @@ for i in range(0, len(z850['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_850, "GFS 850mb Geopotential Height North America Updated")
+commit_and_push(target_folder_850, "GFS 850mb Geopotential Height CONUS Updated")
     
-print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height North America Saved To: f:{target_folder_850}")
+print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height CONUS Saved To: f:{target_folder_850}")
 
 #### 500 MB ####
 # Clears out old image files if they exist
@@ -228,7 +242,7 @@ for i in range(0, len(z500['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -343,9 +357,9 @@ for i in range(0, len(z500['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_500, "GFS 500mb Geopotential Height North America Updated")
+commit_and_push(target_folder_500, "GFS 500mb Geopotential Height CONUS Updated")
     
-print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height North America Saved To: f:{target_folder_500}")
+print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height CONUS Saved To: f:{target_folder_500}")
 
 #### 200 MB ####
 # Clears out old image files if they exist
@@ -363,7 +377,7 @@ for i in range(0, len(z200['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -477,7 +491,7 @@ for i in range(0, len(z200['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_200, "GFS 200mb Geopotential Height North America Updated")
+commit_and_push(target_folder_200, "GFS 200mb Geopotential Height CONUS Updated")
 
-print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height North America Saved To: f:{target_folder_200}")
+print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height CONUS Saved To: f:{target_folder_200}")
 

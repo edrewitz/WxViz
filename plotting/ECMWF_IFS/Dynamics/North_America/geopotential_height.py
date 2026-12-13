@@ -30,9 +30,9 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 ### IMAGE PATHS ###
 
 # Global
-target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850/Global")
-target_folder_500 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Global")
-target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/200/Global")
+target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850/North America")
+target_folder_500 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/North America")
+target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/200/North America")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -45,31 +45,47 @@ os.makedirs(target_folder_850, exist_ok=True)
 os.makedirs(target_folder_500, exist_ok=True)
 os.makedirs(target_folder_200, exist_ok=True)
 
-################################################
-#### DOWNLOAD ECMWF IFS GEOPOTENTIAL HEIGHT ####
-################################################
+#################################################
+#### DOWNLOAD ECMWF IFS UPPER LEVEL DYNAMICS ####
+#################################################
 
-### SOURCE: GOOGLE CLOUD ###
+### SOURCE: ECMWF Open-Data (Default in WxData ECMWF Clients) ###
 
-# Ingest our data (Default Settings in WxData ECMWF IFS Client)
+# Ingest our data
 # Western Bound = -180 (180°W)
-# Eastern Bound = 180 (180°E)
-# Southern Bound = -90 (90°S)
-# Northern Bound = 90 (90°N)
+# Eastern Bound = -40 (40°W)
+# Southern Bound = 20 (20°N)
+# Northern Bound = 85 (85°N)
 
-#western_bound = -180
-#eastern_bound = 180
-#southern_bound = -90
-#northern_bound = 90
+western_bound = -180
+eastern_bound = -40
+southern_bound = 20
+northern_bound = 85
 
-ds = ecmwf_ifs(variables=['geopotential height'],
-               levels=[850, 500, 200],
-               source='google',
-               clear_data=True,
-               custom_directory=f"{repo_root}/ECMWF_IFS/GPH")
+ds = ecmwf_ifs(variables=['geopotential height',
+                         'relative vorticity',
+                         'temperature',
+                         'relative humidity',
+                         'u-wind component',
+                         'v-wind component',
+                         'vertical velocity'],
+               levels=[1000, 
+                        925, 
+                        850, 
+                        700, 
+                        500, 
+                        300, 
+                        250, 
+                        200,
+                        50],
+               western_bound=western_bound,
+               eastern_bound=eastern_bound,
+               southern_bound=southern_bound,
+               northern_bound=northern_bound,
+               custom_directory=f"{repo_root}/ECMWF_IFS/PRESSURE")
 
 
-# Subset data by pressure level
+# Create arrays for each pressure level
 z850 = ds.sel(isobaricInhPa=850)
 z500 = ds.sel(isobaricInhPa=500)
 z200 = ds.sel(isobaricInhPa=200)
@@ -90,13 +106,30 @@ for i in range(0, len(z850['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
+    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
+    
+    # Add Borders
+    ax.add_feature(
+        cfeature.BORDERS.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    ax.add_feature(
+        cfeature.STATES.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -110,7 +143,6 @@ for i in range(0, len(z850['step']), 1):
     ax.add_feature(cfeature.LAND, 
                    color='navajowhite', 
                    zorder=1)
-    
     
     # 850mb Geopotential Height Contours
     c = ax.contour(z850['longitude'], 
@@ -188,7 +220,7 @@ for i in range(0, len(z850['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height Global Updated")
+commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height North America Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850}")
 
@@ -208,13 +240,30 @@ for i in range(0, len(z500['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
+    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
+    
+    # Add Borders
+    ax.add_feature(
+        cfeature.BORDERS.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    ax.add_feature(
+        cfeature.STATES.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -305,7 +354,7 @@ for i in range(0, len(z500['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_500, "ECMWF IFS 500mb Geopotential Height Global Updated")
+commit_and_push(target_folder_500, "ECMWF IFS 500mb Geopotential Height North America Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500}")
 
@@ -325,13 +374,30 @@ for i in range(0, len(z200['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
+    ax.set_extent([-180, -40, 20, 85], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
+    
+    # Add Borders
+    ax.add_feature(
+        cfeature.BORDERS.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    ax.add_feature(
+        cfeature.STATES.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -422,7 +488,6 @@ for i in range(0, len(z200['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_200, "ECMWF IFS 200mb Geopotential Height Global Updated")
+commit_and_push(target_folder_200, "ECMWF IFS 200mb Geopotential Height North America Updated")
 
 print(f"ECMWF IFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200}")
-

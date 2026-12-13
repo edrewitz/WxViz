@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# This script plots the ECMWF IFS Geopotential Height Graphics
+# This script plots the GFS Geopotential Height Graphics
 
 # This script was written by Eric J. Drewitz
 
@@ -20,7 +20,7 @@ import pandas as pd
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
 from wxdata import(
-    ecmwf_ifs,
+    gfs_0p25,
     commit_and_push
 )
 
@@ -29,10 +29,9 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 ### IMAGE PATHS ###
 
-# Global
-target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850/CONUS")
-target_folder_500 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/CONUS")
-target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/200/CONUS")
+target_folder_850 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/850/Global")
+target_folder_500 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/Global")
+target_folder_200 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/Global")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -45,37 +44,45 @@ os.makedirs(target_folder_850, exist_ok=True)
 os.makedirs(target_folder_500, exist_ok=True)
 os.makedirs(target_folder_200, exist_ok=True)
 
-#######################################################
-#### DOWNLOAD ECMWF IFS 500 MB GEOPOTENTIAL HEIGHT ####
-#######################################################
+#####################################################
+#### DOWNLOAD GFS 0.25x0.25 UPPER LEVEL DYNAMICS ####
+#####################################################
 
-### SOURCE: GOOGLE CLOUD ###
+### SOURCE: NCEP/NOMADS ###
 
-# Ingest our data
-# Western Bound = -130 (130°W)
-# Eastern Bound = -65 (65°W)
-# Southern Bound = 20 (20°N)
-# Northern Bound = 50 (50°N)
+# Ingest our data (Default Settings in WxData GFS0P25 Client)
+# Western Bound = -180 (180°W)
+# Eastern Bound = 180 (180°E)
+# Southern Bound = -90 (90°S)
+# Northern Bound = 90 (90°N)
 
-western_bound = -130
-eastern_bound = -65
-southern_bound = 20
-northern_bound = 50
+ds = gfs_0p25(variables=['geopotential height',
+                         'absolute vorticity',
+                         'temperature',
+                         'relative humidity',
+                         'u-component of wind',
+                         'v-component of wind',
+                         'vertical velocity (pressure)'],
+              levels=[1000, 
+                      925, 
+                      850, 
+                      700, 
+                      500, 
+                      300, 
+                      250, 
+                      200,
+                      10],
+              clear_data=True,
+              custom_directory=f"{repo_root}/GFS/PRESSURE")
 
-ds = ecmwf_ifs(variables=['geopotential height'],
-               levels=[850, 500, 200],
-               source='google',
-               western_bound=western_bound,
-               eastern_bound=eastern_bound,
-               southern_bound=southern_bound,
-               northern_bound=northern_bound,
-               custom_directory=f"{repo_root}/ECMWF_IFS/GPH")
-
-
-# Create arrays for each pressure level
+# Subset data by pressure level
 z850 = ds.sel(isobaricInhPa=850)
 z500 = ds.sel(isobaricInhPa=500)
 z200 = ds.sel(isobaricInhPa=200)
+
+#########################
+### **GLOBAL DOMAIN** ###
+#########################
 
 #### 850 MB ####
 # Clears out old image files if they exist
@@ -93,30 +100,13 @@ for i in range(0, len(z850['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
-    
-    # Add Borders
-    ax.add_feature(
-        cfeature.BORDERS.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
-    
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -131,11 +121,10 @@ for i in range(0, len(z850['step']), 1):
                    color='navajowhite', 
                    zorder=1)
     
-    
     # 850mb Geopotential Height Contours
     c = ax.contour(z850['longitude'], 
                    z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :]/10), 
+                   (z850['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -147,7 +136,7 @@ for i in range(0, len(z850['step']), 1):
     # 850mb Geopotential Height Filled Contours
     cs = ax.contourf(z850['longitude'], 
                    z850['latitude'], 
-                   (z850['geopotential_height'][i, :, :]/10), 
+                   (z850['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -162,7 +151,7 @@ for i in range(0, len(z850['step']), 1):
     
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB GEOPOTENTIAL HEIGHT", 
+    plt.title(f"GFS 0.25x0.25 DEGREE 850 MB GEOPOTENTIAL HEIGHT", 
                    fontsize=10, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -197,20 +186,20 @@ for i in range(0, len(z850['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"ecmwf_ifs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"ecmwf_ifs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"ecmwf_ifs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_850}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
     
-commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height CONUS Updated")
+commit_and_push(target_folder_850, "GFS 850mb Geopotential Height Global Updated")
     
-print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850}")
+print(f"GFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850}")
 
 #### 500 MB ####
 # Clears out old image files if they exist
@@ -228,30 +217,13 @@ for i in range(0, len(z500['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
-    
-    # Add Borders
-    ax.add_feature(
-        cfeature.BORDERS.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
-    
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -296,7 +268,7 @@ for i in range(0, len(z500['step']), 1):
     
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
+    plt.title(f"GFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
                    fontsize=10, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -330,21 +302,22 @@ for i in range(0, len(z500['step']), 1):
             zorder=15)
     
     # Filename
+    
     if int(times[i]) < 10:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_500}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
     
-commit_and_push(target_folder_500, "ECMWF IFS 500mb Geopotential Height CONUS Updated")
+commit_and_push(target_folder_500, "GFS 500mb Geopotential Height Global Updated")
     
-print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500}")
+print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500}")
 
 #### 200 MB ####
 # Clears out old image files if they exist
@@ -362,30 +335,13 @@ for i in range(0, len(z200['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-180, 180, -90, 90], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
                    linewidth=0.75, 
                    zorder=3)
-    
-    # Add Borders
-    ax.add_feature(
-        cfeature.BORDERS.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
-    
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -430,7 +386,7 @@ for i in range(0, len(z200['step']), 1):
     
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 200 MB GEOPOTENTIAL HEIGHT", 
+    plt.title(f"GFS 0.25x0.25 DEGREE 200 MB GEOPOTENTIAL HEIGHT", 
                    fontsize=10, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -465,17 +421,18 @@ for i in range(0, len(z200['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"ecmwf_ifs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"ecmwf_ifs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"ecmwf_ifs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_gph_200_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_200}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
     
-commit_and_push(target_folder_200, "ECMWF IFS 200mb Geopotential Height CONUS Updated")
+commit_and_push(target_folder_200, "GFS 200mb Geopotential Height Global Updated")
 
-print(f"ECMWF IFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200}")
+print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200}")
+

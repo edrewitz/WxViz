@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This file is the pipeline for all ECMWF IFS Processes
+# This shell script is the pipeline for ECMWF IFS upper-level dynamics Python scripts for the WxViz Repository
 
 # This script is written and maintained by Eric J. Drewitz
 
@@ -8,7 +8,7 @@
 set -e
 
 # Define environment name
-ENV_NAME="ecmwf_ifs"
+ENV_NAME="ecmwf_ifs_ul_dynamics"
 current_dir=$(pwd)
 
 echo "========================================="
@@ -54,7 +54,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
-python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/North_America/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/CONUS/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Europe/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/Global/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/North_America/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/CONUS/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/Europe/geopotential_height.py
