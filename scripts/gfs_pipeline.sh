@@ -57,4 +57,5 @@ cd "$REPO_ROOT"
 python plotting/GFS/Dynamics/Geopotential_Height/Global/geopotential_height.py
 python plotting/GFS/Dynamics/Geopotential_Height/North_America/geopotential_height.py
 python plotting/GFS/Dynamics/Geopotential_Height/CONUS/geopotential_height.py
+python plotting/GFS/Dynamics/Geopotential_Height/Europe/geopotential_height.py
 

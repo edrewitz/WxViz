@@ -99,6 +99,10 @@ for i in range(0, len(z850['step']), 1):
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
     
+    # Add Borders
+    ax.add_feature(cfeature.BORDERS.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.STATES.with_scale('50m'), linewidth=0.75, zorder=3)
+    
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
     ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
@@ -205,6 +209,10 @@ for i in range(0, len(z500['step']), 1):
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    
+    # Add Borders
+    ax.add_feature(cfeature.BORDERS.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.STATES.with_scale('50m'), linewidth=0.75, zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
@@ -313,6 +321,10 @@ for i in range(0, len(z200['step']), 1):
     # Add our features to the map 
     # Add our coastlines
     ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    
+    # Add Borders
+    ax.add_feature(cfeature.BORDERS.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.STATES.with_scale('50m'), linewidth=0.75, zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
