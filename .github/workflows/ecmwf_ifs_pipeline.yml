@@ -1,4 +1,5 @@
-name: ECMWF IFS Pipeline Workflow
+# European Centre for Medium-Range Weather Forecasts (ECMWF) Pipeline Workflow - Geopotential Height
+name: ECMWF IFS Pipeline - Geopotential Height
 
 on:
   workflow_dispatch:
@@ -7,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  ecmwf_ifs_pipeline:
+  ecmwf_ifs_geopotential_height:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,8 +31,8 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Run ECMWF IFS Pipeline Shell Script
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/ecmwf_ifs_pipeline.sh
-          bash -x scripts/ecmwf_ifs_pipeline.sh
+          sed -i 's/\r$//' scripts/ecmwf_ifs_gph_pipeline.sh
+          bash -x scripts/ecmwf_ifs_gph_pipeline.sh
