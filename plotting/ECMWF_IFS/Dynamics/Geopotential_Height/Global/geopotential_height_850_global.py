@@ -20,7 +20,7 @@ import pandas as pd
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
 from wxdata import(
-    ecmwf_post_processing,
+    ecmwf_ifs,
     commit_and_push
 )
 
@@ -62,35 +62,15 @@ path_to_data = f"{repo_root}/Data/ECMWF_IFS/PRESSURE/GRIB2"
 # Southern Bound = -90 (90°S)
 # Northern Bound = 90 (90°N)
 
-western_bound = -180
-eastern_bound = 180
-southern_bound = -90
-northern_bound = 90
+#western_bound = -180
+#eastern_bound = 180
+#southern_bound = -90
+#northern_bound = 90
 
-ds = ecmwf_post_processing.ecmwf_ifs_post_processing(path_to_data,
-                                                        western_bound,
-                                                        eastern_bound,
-                                                        northern_bound,
-                                                        southern_bound)
-
-# Subset the 850mb level
-z850 = ds.sel(isobaricInhPa=850)
-
-print(ds['geopotential_height'])
-
-print("FULL DATASET")
-print("Min:", np.nanmin(ds['geopotential_height'].values))
-print("Max:", np.nanmax(ds['geopotential_height'].values))
-print("NaNs:", np.isnan(ds['geopotential_height'].values).sum())
-
-print()
-
-print("850 MB")
-print(z850['geopotential_height'])
-
-print("Min:", np.nanmin(z850['geopotential_height'].values))
-print("Max:", np.nanmax(z850['geopotential_height'].values))
-print("NaNs:", np.isnan(z850['geopotential_height'].values).sum())
+z850 = ecmwf_ifs(variables=['geopotential height'],
+               levels=[850],
+               source='google',
+               clear_data=True)
 
 #########################
 ### **GLOBAL DOMAIN** ###
