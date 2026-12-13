@@ -5,7 +5,7 @@
 # This script is written and maintained by Eric J. Drewitz
 
 # Exit immediately if a command exits with a non-zero status
-set -e
+set -euo pipefail
 
 # Define environment name
 ENV_NAME="ecmwf_ifs_ul_dynamics"
@@ -26,35 +26,29 @@ else
     exit 1
 fi
 
-# Create the Conda environment
-conda create -n "$ENV_NAME" python=3.13 -y
-
-# Activate the new environment
-conda activate "$ENV_NAME"
-
-pip uninstall wxdata
-
-# Install the wxdata package
+# Create the Conda environment using mamba
 echo "========================================="
+echo "Creating "$ENV_NAME" Environment..."
 echo "Installing wxdata package..."
 echo "========================================="
-pip install wxdata --no-cache-dir
+
+mamba create -y -n "$ENV_NAME" -c conda-forge --override-channels python=3.13 wxdata
+
+# Activate the new environment
+mamba activate "$ENV_NAME"
 
 echo "========================================="
 echo "Setup complete! Environment '$ENV_NAME' is ready."
-echo "To use it in your terminal, run: conda activate $ENV_NAME"
 echo "========================================="
 
 ### PATHS ###
-
-set -euo pipefail
 
 # Always resolves to the top-level WxViz/ folder
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
-python plotting/ECMWF_IFS/Dynamics/Global/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/North_America/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/CONUS/geopotential_height.py
-python plotting/ECMWF_IFS/Dynamics/Europe/geopotential_height.py
+mamba run -n "$ENV_NAME"  plotting/ECMWF_IFS/Dynamics/Global/geopotential_height.py
+mamba run -n "$ENV_NAME"  plotting/ECMWF_IFS/Dynamics/North_America/geopotential_height.py
+mamba run -n "$ENV_NAME"  plotting/ECMWF_IFS/Dynamics/CONUS/geopotential_height.py
+mamba run -n "$ENV_NAME"  plotting/ECMWF_IFS/Dynamics/Europe/geopotential_height.py
