@@ -1,5 +1,5 @@
 # Global Forecast System (GFS) Pipeline Workflow - Geopotential Height
-name: GFS Pipeline - Geopotential Height
+name: GFS - Geopotential Height
 
 on:
   workflow_dispatch:

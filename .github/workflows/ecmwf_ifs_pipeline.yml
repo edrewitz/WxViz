@@ -1,5 +1,5 @@
 # European Centre for Medium-Range Weather Forecasts (ECMWF) Pipeline Workflow - Geopotential Height
-name: ECMWF IFS Pipeline - Geopotential Height
+name: ECMWF IFS - Geopotential Height
 
 on:
   workflow_dispatch:
