@@ -222,7 +222,7 @@ for i in range(0, len(z850['step']), 1):
     
 commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height North America Updated")
     
-print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_850}")
+print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height North America Saved To: f:{target_folder_850}")
 
 #### 500 MB ####
 # Clears out old image files if they exist
@@ -356,7 +356,7 @@ for i in range(0, len(z500['step']), 1):
     
 commit_and_push(target_folder_500, "ECMWF IFS 500mb Geopotential Height North America Updated")
     
-print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_500}")
+print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height North America Saved To: f:{target_folder_500}")
 
 #### 200 MB ####
 # Clears out old image files if they exist
@@ -490,4 +490,4 @@ for i in range(0, len(z200['step']), 1):
     
 commit_and_push(target_folder_200, "ECMWF IFS 200mb Geopotential Height North America Updated")
 
-print(f"ECMWF IFS 0.25x0.25 Degree 200mb Geopotential Height Global Saved To: f:{target_folder_200}")
+print(f"ECMWF IFS 0.25x0.25 Degree 200mb Geopotential Height North America Saved To: f:{target_folder_200}")

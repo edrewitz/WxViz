@@ -1,4 +1,4 @@
-# European Centre for Medium-Range Weather Forecasts (ECMWF) Pipeline Workflow - Upper-Level Dynamics
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Upper-Level Dynamics
 name: ECMWF IFS - Upper-Level Dynamics
 
 on:
