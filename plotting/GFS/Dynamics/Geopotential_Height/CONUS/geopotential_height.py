@@ -94,7 +94,7 @@ for i in range(0, len(z850['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -205,7 +205,7 @@ for i in range(0, len(z500['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -317,7 +317,7 @@ for i in range(0, len(z200['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, -65, 20, 50], ccrs.PlateCarree())
+    ax.set_extent([-130, -65, 20, 50], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
