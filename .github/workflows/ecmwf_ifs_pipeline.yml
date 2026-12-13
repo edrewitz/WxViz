@@ -25,7 +25,7 @@ jobs:
             ln -s "$CONDA" "$HOME/miniconda3"
           fi
 
-      - name: Run GFS download shell script
+      - name: Run ECMWF IFS Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/ecmwf_ifs_pipeline.sh

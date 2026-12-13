@@ -26,7 +26,7 @@ jobs:
             ln -s "$CONDA" "$HOME/miniconda3"
           fi
 
-      - name: Run GFS download shell script
+      - name: Run GFS Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/gfs_pipeline.sh
