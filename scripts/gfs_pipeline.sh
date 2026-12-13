@@ -52,7 +52,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$REPO_ROOT"
-
+find plotting -type f | sort
 ### Running Python Scripts ###
 
 python plotting/GFS/Dynamics/Global/geopotential_height.py
