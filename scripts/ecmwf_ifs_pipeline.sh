@@ -47,7 +47,13 @@ echo "========================================="
 
 ### PATHS ###
 
-cd ..
+set -euo pipefail
+
+# Always resolves to the top-level WxViz/ folder
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+cd "$REPO_ROOT"
 
 python plotting/ECMWF_IFS/Global/geopotential_height.py
 python plotting/ECMWF_IFS/North_America/geopotential_height.py
