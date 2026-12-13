@@ -90,12 +90,22 @@ for i in range(0, len(z850['step']), 1):
     
     # Add our features to the map 
     # Add our coastlines
-    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
+                   linewidth=0.75, 
+                   zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
-    ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    ax.add_feature(cfeature.OCEAN, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAKES, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAND, 
+                   color='navajowhite', 
+                   zorder=1)
     
     # 850mb Geopotential Height Contours
     c = ax.contour(z850['longitude'], 
@@ -197,12 +207,22 @@ for i in range(0, len(z500['step']), 1):
     
     # Add our features to the map 
     # Add our coastlines
-    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
+                   linewidth=0.75, 
+                   zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
-    ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    ax.add_feature(cfeature.OCEAN, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAKES, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAND, 
+                   color='navajowhite', 
+                   zorder=1)
     
     # 500mb Geopotential Height Contours
     c = ax.contour(z500['longitude'], 
@@ -305,12 +325,22 @@ for i in range(0, len(z200['step']), 1):
     
     # Add our features to the map 
     # Add our coastlines
-    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), linewidth=0.75, zorder=3)
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
+                   linewidth=0.75, 
+                   zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
-    ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAKES, color='lightcyan', zorder=1)
-    ax.add_feature(cfeature.LAND, color='navajowhite', zorder=1)
+    ax.add_feature(cfeature.OCEAN, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAKES, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAND, 
+                   color='navajowhite', 
+                   zorder=1)
     
     # 200mb Geopotential Height Contours
     c = ax.contour(z200['longitude'], 
