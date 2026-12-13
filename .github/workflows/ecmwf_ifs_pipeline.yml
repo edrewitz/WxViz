@@ -20,12 +20,6 @@ permissions:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
-      - name: Download ECMWF IFS data artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: ecmwf-ifs-pressure-data
-          path: Data/ECMWF_IFS/PRESSURE/GRIB2
-
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v4
         with:
