@@ -3,6 +3,6 @@
 
 #### Model Data Pipeline Status
 
-[![GFS Pipeline Workflow](https://github.com/edrewitz/WxViz/actions/workflows/gfs_pipeline.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/gfs_pipeline.yml)
+[![GFS Pipeline Workflow](https://github.com/edrewitz/WxViz/actions/workflows/gfs_ul_dynamics_pipeline.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/gfs_ul_dynamics_pipeline.yml)
 
-[![ECMWF IFS Pipeline Workflow](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_pipeline.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_pipeline.yml)
+[![ECMWF IFS Pipeline Workflow](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ul_dynamics.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ul_dynamics.yml)
