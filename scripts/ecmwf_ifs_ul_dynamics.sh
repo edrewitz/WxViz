@@ -16,7 +16,7 @@ echo "========================================="
 # Bootstrap micromamba if not already available
 if ! command -v micromamba &> /dev/null; then
     mkdir -p "$HOME/.local/bin"
-    curl -Ls https://mamba.pm | tar -xvj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
+    curl -fsSL "https://micro.mamba.pm/api/micromamba/linux-64/latest" | tar -xvj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
