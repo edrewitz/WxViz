@@ -55,6 +55,6 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$REPO_ROOT"
 
-python plotting/ECMWF_IFS/Global/geopotential_height.py
-python plotting/ECMWF_IFS/North_America/geopotential_height.py
-python plotting/ECMWF_IFS/CONUS/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/Global/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/North_America/geopotential_height.py
+python plotting/ECMWF_IFS/Dynamics/CONUS/geopotential_height.py

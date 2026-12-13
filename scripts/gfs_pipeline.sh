@@ -53,11 +53,9 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$REPO_ROOT"
 
-find plotting -type f | sort
-
 ### Running Python Scripts ###
 
-python plotting/GFS/Global/geopotential_height.py
-python plotting/GFS/North_America/geopotential_height.py
-python plotting/GFS/CONUS/geopotential_height.py
+python plotting/GFS/Dynamics/Global/geopotential_height.py
+python plotting/GFS/Dynamics/North_America/geopotential_height.py
+python plotting/GFS/Dynamics/CONUS/geopotential_height.py
 
