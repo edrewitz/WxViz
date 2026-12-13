@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
 
+jobs:
   # Job 2: Plot 850mb heights
   plot_850mb_gph_global:
     runs-on: ubuntu-latest
@@ -32,4 +33,3 @@ permissions:
           conda activate ecmwf_ifs
           pip install wxdata --no-cache-dir
           python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_850_global.py
-
