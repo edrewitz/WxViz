@@ -58,7 +58,8 @@ os.makedirs(target_folder_200, exist_ok=True)
 
 ds = gfs_0p25(variables=['geopotential height'],
               levels=[850, 500, 200],
-              clear_data=True)
+              clear_data=True,
+              custom_directory=f"{repo_root}/GFS/GPH")
 
 # Subset data by pressure level
 z850 = ds.sel(isobaricInhPa=850)

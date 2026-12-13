@@ -65,7 +65,8 @@ os.makedirs(target_folder_200, exist_ok=True)
 ds = ecmwf_ifs(variables=['geopotential height'],
                levels=[850, 500, 200],
                source='google',
-               clear_data=True)
+               clear_data=True,
+               custom_directory=f"{repo_root}/ECMWF_IFS/GPH")
 
 
 # Subset data by pressure level

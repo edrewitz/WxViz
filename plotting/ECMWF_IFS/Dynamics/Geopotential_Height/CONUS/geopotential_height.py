@@ -68,7 +68,8 @@ ds = ecmwf_ifs(variables=['geopotential height'],
                western_bound=western_bound,
                eastern_bound=eastern_bound,
                southern_bound=southern_bound,
-               northern_bound=northern_bound)
+               northern_bound=northern_bound,
+               custom_directory=f"{repo_root}/ECMWF_IFS/GPH")
 
 
 # Create arrays for each pressure level
