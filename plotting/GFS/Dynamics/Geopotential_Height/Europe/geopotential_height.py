@@ -102,7 +102,6 @@ for i in range(0, len(z850['step']), 1):
     
     # Add Borders
     ax.add_feature(cfeature.BORDERS.with_scale('50m'), linewidth=0.75, zorder=3)
-    ax.add_feature(cfeature.STATES.with_scale('50m'), linewidth=0.75, zorder=3)
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, color='lightcyan', zorder=1)
