@@ -26,15 +26,16 @@ jobs:
             ln -s "$CONDA" "$HOME/miniconda3"
           fi
 
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Run GFS Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/gfs_pipeline.sh
           bash -x scripts/gfs_pipeline.sh
 
-      - name: Configure Git identity
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 
