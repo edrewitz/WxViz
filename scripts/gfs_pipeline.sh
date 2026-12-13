@@ -53,6 +53,8 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$REPO_ROOT"
 
+echo "$REPO_ROOT"
+
 ### Running Python Scripts ###
 
 python plotting/GFS/Global/geopotential_height.py
