@@ -9,7 +9,6 @@ permissions:
 
   # Job 2: Plot 850mb heights
   plot_850mb_gph_global:
-    needs: download_ecmwf_ifs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
