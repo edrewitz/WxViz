@@ -30,9 +30,9 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 ### IMAGE PATHS ###
 
 # Global
-target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850/Global")
-target_folder_500 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Global")
-target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/200/Global")
+target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Global")
+target_folder_500 = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/500/Global")
+target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Global")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -152,7 +152,7 @@ for i in range(0, len(z850['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE ENSEMBLE MEAN 850 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -269,7 +269,7 @@ for i in range(0, len(z500['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE ENSEMBLE MEAN 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -386,7 +386,7 @@ for i in range(0, len(z200['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE ENSEMBLE MEAN 200 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),

@@ -171,7 +171,7 @@ for i in range(0, len(z850['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -305,7 +305,7 @@ for i in range(0, len(z500['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -439,7 +439,7 @@ for i in range(0, len(z200['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 200 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
