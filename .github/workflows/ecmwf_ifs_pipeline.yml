@@ -30,3 +30,8 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/ecmwf_ifs_pipeline.sh
           bash -x scripts/ecmwf_ifs_pipeline.sh
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
