@@ -83,6 +83,8 @@ ds = ecmwf_ifs(variables=['geopotential height',
                custom_directory=f"{repo_root}/ECMWF_IFS/PRESSURE")
 
 
+
+print(ds)
 # Subset data by pressure level
 z850 = ds.sel(isobaricInhPa=850)
 z500 = ds.sel(isobaricInhPa=500)
