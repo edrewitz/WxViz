@@ -1,4 +1,3 @@
-# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow
 name: ECMWF IFS Pipeline Workflow
 
 on:
@@ -8,28 +7,26 @@ permissions:
   contents: write
 
 jobs:
-  # Job 2: Plot 850mb heights
-  plot_850mb_gph_global:
+  ecmwf_ifs_pipeline:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@v4
+        uses: conda-incubator/setup-miniconda@v3
         with:
           auto-update-conda: true
           python-version: '3.13'
 
-      - name: Create environment & run 850mb Python script
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Run GFS download shell script
         shell: bash -l {0}
         run: |
-          conda create -n ecmwf_ifs python=3.13 -y
-          conda activate ecmwf_ifs
-          pip install wxdata --no-cache-dir
-          python plotting/ECMWF_IFS/Dynamics/Geopotential_Height/Global/geopotential_height_850_global.py
+          sed -i 's/\r$//' scripts/ecmwf_ifs_pipeline.sh
+          bash -x scripts/ecmwf_ifs_pipeline.sh
