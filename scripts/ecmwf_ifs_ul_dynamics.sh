@@ -41,7 +41,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
-# Run Python scripts (using --no-capture-output for live GitHub Actions logs)
+### Running Python Scripts ###
+
 micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Dynamics/Global/geopotential_height.py
 micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Dynamics/North_America/geopotential_height.py
 micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Dynamics/CONUS/geopotential_height.py
