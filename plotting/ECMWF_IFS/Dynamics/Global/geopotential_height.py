@@ -79,6 +79,7 @@ ds = ecmwf_ifs(variables=['geopotential height',
                         200,
                         50],
                clear_data=True,
+               source='google',
                custom_directory=f"{repo_root}/ECMWF_IFS/PRESSURE")
 
 
