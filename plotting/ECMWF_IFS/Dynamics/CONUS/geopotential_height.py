@@ -49,7 +49,7 @@ os.makedirs(target_folder_200, exist_ok=True)
 #### DOWNLOAD ECMWF IFS UPPER LEVEL DYNAMICS ####
 #################################################
 
-### SOURCE: ECMWF Open-Data (Default in WxData ECMWF Clients) ###
+### SOURCE: Google Cloud ###
 
 # Ingest our data
 # Western Bound = -130 (130°W)
@@ -82,6 +82,7 @@ ds = ecmwf_ifs(variables=['geopotential height',
                eastern_bound=eastern_bound,
                southern_bound=southern_bound,
                northern_bound=northern_bound,
+               source='google',
                custom_directory=f"{repo_root}/ECMWF_IFS/PRESSURE")
 
 

@@ -49,7 +49,7 @@ os.makedirs(target_folder_200, exist_ok=True)
 #### DOWNLOAD ECMWF IFS UPPER LEVEL DYNAMICS ####
 #################################################
 
-### SOURCE: ECMWF Open-Data (Default in WxData ECMWF Clients) ###
+### SOURCE: Google Cloud ###
 
 # Ingest our data (Default Settings in WxData ECMWF IFS Client)
 # Western Bound = -180 (180°W)
