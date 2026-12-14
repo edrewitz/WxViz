@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Define environment name
-ENV_NAME="ecmwf_ifs_u_dynamics"
+ENV_NAME="ecmwf_ifs_ul_dynamics"
 
 echo "========================================="
 echo "Setting up Micromamba & environment: $ENV_NAME"
