@@ -59,8 +59,6 @@ os.makedirs(target_folder_200, exist_ok=True)
 # Northern Bound = 90 (90°N)
 
 
-shutil.rmtree(f"{repo_root}/ECMWF_IFS/PRESSURE")
-
 ds = ecmwf_ifs(variables=['geopotential height',
                          'relative vorticity',
                          'temperature',
