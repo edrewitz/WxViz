@@ -57,10 +57,6 @@ os.makedirs(target_folder_200, exist_ok=True)
 # Southern Bound = -90 (90°S)
 # Northern Bound = 90 (90°N)
 
-#western_bound = -180
-#eastern_bound = 180
-#southern_bound = -90
-#northern_bound = 90
 
 ds = ecmwf_ifs(variables=['geopotential height',
                          'relative vorticity',
@@ -81,8 +77,6 @@ ds = ecmwf_ifs(variables=['geopotential height',
 
 
 
-print(ds)
-print(ds['geopotential_height'][0, :, :])
 # Subset data by pressure level
 z850 = ds.sel(isobaricInhPa=850)
 z500 = ds.sel(isobaricInhPa=500)
