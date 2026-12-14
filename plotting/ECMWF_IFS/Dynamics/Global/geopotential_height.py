@@ -15,6 +15,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
+import shutil
 
 
 from datetime import datetime, timedelta, UTC
@@ -57,6 +58,8 @@ os.makedirs(target_folder_200, exist_ok=True)
 # Southern Bound = -90 (90°S)
 # Northern Bound = 90 (90°N)
 
+
+shutil.rmtree(f"{repo_root}/ECMWF_IFS/PRESSURE")
 
 ds = ecmwf_ifs(variables=['geopotential height',
                          'relative vorticity',
