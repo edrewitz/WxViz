@@ -37,7 +37,7 @@ jobs:
           sed -i 's/\r$//' scripts/ecmwf_ifs_ens_gph_500.sh
           bash -x scripts/ecmwf_ifs_ens_gph_500.sh
 
-  ecmwf_ifs_gph_850:
+  ecmwf_ifs_ens_gph_850:
     needs: ecmwf_ifs_ens_gph_500
     runs-on: ubuntu-latest
     steps:
@@ -67,7 +67,7 @@ jobs:
           sed -i 's/\r$//' scripts/ecmwf_ifs_ens_gph_850.sh
           bash -x scripts/ecmwf_ifs_ens_gph_850.sh
 
-  ecmwf_ifs_gph_200:
+  ecmwf_ifs_ens_gph_200:
     needs: ecmwf_ifs_ens_gph_850
     runs-on: ubuntu-latest
     steps:
