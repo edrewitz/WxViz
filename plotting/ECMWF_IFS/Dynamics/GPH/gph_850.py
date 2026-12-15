@@ -179,7 +179,7 @@ for i in range(0, len(ds['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_global, "ECMWF IFS 850mb Geopotential Height Global Updated")
+#commit_and_push(target_folder_global, "ECMWF IFS 850mb Geopotential Height Global Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Global Saved To: f:{target_folder_global}")
 
@@ -313,7 +313,7 @@ for i in range(0, len(ds['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_na, "ECMWF IFS 850mb Geopotential Height North America Updated")
+#commit_and_push(target_folder_na, "ECMWF IFS 850mb Geopotential Height North America Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height North America Saved To: f:{target_folder_na}")
 
@@ -447,7 +447,7 @@ for i in range(0, len(ds['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_conus, "ECMWF IFS 850mb Geopotential Height CONUS Updated")
+#commit_and_push(target_folder_conus, "ECMWF IFS 850mb Geopotential Height CONUS Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height CONUS Saved To: f:{target_folder_conus}")
 
@@ -573,6 +573,9 @@ for i in range(0, len(ds['step']), 1):
     
     plt.close(fig)
     
-commit_and_push(target_folder_eu, "ECMWF IFS 850mb Geopotential Height Europe Updated")
+#commit_and_push(target_folder_eu, "ECMWF IFS 850mb Geopotential Height Europe Updated")
     
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
+
+target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850")
+commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height All Regions Updated")
