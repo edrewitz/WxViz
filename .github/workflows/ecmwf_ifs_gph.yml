@@ -42,7 +42,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           
-          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
           
           if [ -d "$TARGET_FOLDER" ]; then
             git add "$TARGET_FOLDER"
