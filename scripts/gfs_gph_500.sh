@@ -1,15 +1,13 @@
 #!/bin/bash
 
-# This shell script is the pipeline for ECMWF IFS upper-level dynamics Python scripts for the WxViz Repository
-
+# This shell script is the pipeline for GFS0P25 500 MB Geopotential Height Python scripts for the WxViz Repository
 # This script is written and maintained by Eric J. Drewitz
 
 # Exit immediately if a command exits with a non-zero status
 set -euo pipefail
 
 # Define environment name
-ENV_NAME="ecmwf_ifs_ens_ul_dynamics"
-current_dir=$(pwd)
+ENV_NAME="gfs_gph_500"
 
 echo "========================================="
 echo "Setting up Micromamba & environment: $ENV_NAME"
@@ -45,7 +43,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/Dynamics/Global/geopotential_height.py
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/Dynamics/North_America/geopotential_height.py
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/Dynamics/CONUS/geopotential_height.py
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/Dynamics/Europe/geopotential_height.py
+micromamba run -n "$ENV_NAME" python -u plotting/GFS/Dynamics/GPH/gph_500.py

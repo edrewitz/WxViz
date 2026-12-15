@@ -61,7 +61,6 @@ os.makedirs(target_folder_eu, exist_ok=True)
 
 ds = ecmwf_ifs(variables=['geopotential height'],
                levels=[850],
-               clear_data=True,
                source='ecmwf',
                clear_data=True,
                custom_directory=f"{repo_root}/ECMWF_IFS/GPH_850")

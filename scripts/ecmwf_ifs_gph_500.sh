@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This shell script is the pipeline for ECMWF IFS upper-level dynamics Python scripts for the WxViz Repository
+# This shell script is the pipeline for ECMWF IFS 500 MB Geopotential Height Python scripts for the WxViz Repository
 # This script is written and maintained by Eric J. Drewitz
 
 # Exit immediately if a command exits with a non-zero status
