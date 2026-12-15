@@ -20,10 +20,8 @@ import gc
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from wxdata import(
-    ecmwf_ifs_ens,
-    commit_and_push
-)
+from wxdata import ecmwf_ifs_ens
+
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -582,6 +580,3 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 200mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
-
-target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/")
-commit_and_push(target_folder_200, "ECMWF IFS Ensemble 200mb Geopotential Height All Regions Updated")

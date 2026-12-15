@@ -37,6 +37,35 @@ jobs:
           sed -i 's/\r$//' scripts/gfs_gph_500.sh
           bash -x scripts/gfs_gph_500.sh
 
+      - name: Commit and push GFS 500mb graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/GFS/Dynamics/Geopotential Height/500"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -f "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          git commit -m "GFS0P25 500mb Geopotential Height All Regions Updated"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Successfully pushed!"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
+
   gfs_gph_850:
     needs: gfs_gph_500
     runs-on: ubuntu-latest
@@ -67,6 +96,35 @@ jobs:
           sed -i 's/\r$//' scripts/gfs_gph_850.sh
           bash -x scripts/gfs_gph_850.sh
 
+      - name: Commit and push GFS 850mb graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/GFS/Dynamics/Geopotential Height/850"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -f "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          git commit -m "GFS0P25 850mb Geopotential Height All Regions Updated"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Successfully pushed!"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
+
   gfs_gph_200:
     needs: gfs_gph_850
     runs-on: ubuntu-latest
@@ -96,3 +154,32 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/gfs_gph_200.sh
           bash -x scripts/gfs_gph_200.sh
+
+      - name: Commit and push GFS 200mb graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/GFS/Dynamics/Geopotential Height/200"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -f "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          git commit -m "GFS0P25 200mb Geopotential Height All Regions Updated"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Successfully pushed!"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
