@@ -1,0 +1,14 @@
+# Python
+*.py text eol=lf diff=python
+*.pyi text eol=lf diff=python
+*.pyx text eol=lf diff=python
+*.ipynb text eol=lf
+
+# Shell scripts (Must be LF to run properly in Linux/CI environments)
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+
+# YAML / GitHub Actions
+*.yml text eol=lf
+*.yaml text eol=lf
