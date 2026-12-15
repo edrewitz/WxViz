@@ -178,9 +178,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_global}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_global, "GFS 500mb Geopotential Height Global Updated")
-    
+        
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Global Saved To: f:{target_folder_global}")
 
 #### NORTH AMERICA ####
@@ -313,9 +311,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_na}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_na, "GFS 500mb Geopotential Height North America Updated")
-    
+        
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height North America Saved To: f:{target_folder_na}")
 
 #### CONUS ####
@@ -448,9 +444,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_conus}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_conus, "GFS 500mb Geopotential Height CONUS Updated")
-    
+        
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height CONUS Saved To: f:{target_folder_conus}")
 
 #### EUROPE ####
@@ -583,7 +577,8 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_eu}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_eu, "GFS 500mb Geopotential Height Europe Updated")
-    
+        
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
+
+target_folder_500 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/")
+commit_and_push(target_folder_500, "GFS0P25 500mb Geopotential Height All Regions Updated")

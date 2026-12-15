@@ -183,9 +183,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_global}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_global, "ECMWF IFS Ensemble Mean 200mb Geopotential Height Global Updated")
-    
+        
 print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 200mb Geopotential Height Global Saved To: f:{target_folder_global}")
 
 #### NORTH AMERICA ####
@@ -317,9 +315,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_na}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_na, "ECMWF IFS 200mb Geopotential Height North America Updated")
-    
+        
 print(f"ECMWF IFS 0.25x0.25 Degree 200mb Geopotential Height North America Saved To: f:{target_folder_na}")
 
 #### 200 MB ####
@@ -451,9 +447,7 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_conus}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_conus, "ECMWF IFS Ensemble Mean 200mb Geopotential Height CONUS Updated")
-    
+        
 print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 200mb Geopotential Height CONUS Saved To: f:{target_folder_conus}")
 
 #### EUROPE ####
@@ -577,7 +571,8 @@ for i in range(0, len(ds['step']), 1):
     fig.savefig(f"{target_folder_eu}/{filename}", bbox_inches='tight')
     
     plt.close(fig)
-    
-commit_and_push(target_folder_eu, "ECMWF IFS Ensemble Mean 200mb Geopotential Height Europe Updated")
-    
+        
 print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 200mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
+
+target_folder_200 = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/")
+commit_and_push(target_folder_200, "ECMWF IFS Ensemble 200mb Geopotential Height All Regions Updated")
