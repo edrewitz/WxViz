@@ -12,3 +12,9 @@
 # YAML / GitHub Actions
 *.yml text eol=lf
 *.yaml text eol=lf
+
+*.py linguist-detectable=true
+*.sh linguist-detectable=true
+*.bash linguist-detectable=true
+*.yml linguist-detectable=true
+*.yaml linguist-detectable=true
