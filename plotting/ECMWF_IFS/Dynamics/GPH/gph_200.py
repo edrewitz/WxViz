@@ -15,7 +15,6 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
-import shutil
 
 
 from datetime import datetime, timedelta, UTC
