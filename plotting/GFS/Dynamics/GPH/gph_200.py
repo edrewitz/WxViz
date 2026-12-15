@@ -106,7 +106,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -118,7 +118,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -128,7 +128,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
@@ -241,7 +241,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -253,7 +253,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -263,7 +263,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
@@ -376,7 +376,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -388,7 +388,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -398,7 +398,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
@@ -511,7 +511,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -523,7 +523,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(1080, 1264, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='jet',
@@ -531,9 +531,9 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5))
+                 ticks=np.arange(1080, 1270, 10))
     
 
     # Plot title
