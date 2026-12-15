@@ -20,10 +20,7 @@ import gc
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from wxdata import(
-    gfs_0p25,
-    commit_and_push
-)
+from wxdata import gfs_0p25
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -588,6 +585,3 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
-
-target_folder_200 = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/200/")
-commit_and_push(target_folder_200, "GFS0P25 200mb Geopotential Height All Regions Updated")
