@@ -1,5 +1,5 @@
-# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Upper-Level Dynamics
-name: ECMWF IFS - Upper-Level Dynamics
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - 500 MB Geopotential Height
+name: ECMWF IFS - 500 MB Geopotential Height
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  ecmwf_ifs_ul_dynamics:
+  ecmwf_ifs_500mb_gph:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -34,5 +34,5 @@ jobs:
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/ecmwf_ifs_ul_dynamics.sh
-          bash -x scripts/ecmwf_ifs_ul_dynamics.sh
+          sed -i 's/\r$//' scripts/ecmwf_ifs_gph_500.sh
+          bash -x scripts/ecmwf_ifs_gph_500.sh
