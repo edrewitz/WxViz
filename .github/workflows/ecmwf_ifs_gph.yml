@@ -37,6 +37,26 @@ jobs:
           sed -i 's/\r$//' scripts/ecmwf_ifs_gph_500.sh
           bash -x scripts/ecmwf_ifs_gph_500.sh
 
+      - name: Commit and push ECMWF IFS 500mb graphics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          
+          if [ -d "$TARGET_FOLDER" ]; then
+            git add "$TARGET_FOLDER"
+            if ! git diff --cached --quiet; then
+              git commit -m "ECMWF IFS 500mb Geopotential Height All Regions Updated"
+              for i in 1 2 3 4 5; do
+                git pull --rebase -X theirs origin main && git push origin main && break
+                sleep 3
+              done
+            fi
+          else
+            echo "Warning: $TARGET_FOLDER does not exist"
+          fi
+
   ecmwf_ifs_gph_850:
     needs: ecmwf_ifs_gph_500
     runs-on: ubuntu-latest
@@ -67,6 +87,26 @@ jobs:
           sed -i 's/\r$//' scripts/ecmwf_ifs_gph_850.sh
           bash -x scripts/ecmwf_ifs_gph_850.sh
 
+      - name: Commit and push ECMWF IFS 850mb graphics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
+          
+          if [ -d "$TARGET_FOLDER" ]; then
+            git add "$TARGET_FOLDER"
+            if ! git diff --cached --quiet; then
+              git commit -m "ECMWF IFS 850mb Geopotential Height All Regions Updated"
+              for i in 1 2 3 4 5; do
+                git pull --rebase -X theirs origin main && git push origin main && break
+                sleep 3
+              done
+            fi
+          else
+            echo "Warning: $TARGET_FOLDER does not exist"
+          fi
+
   ecmwf_ifs_gph_200:
     needs: ecmwf_ifs_gph_850
     runs-on: ubuntu-latest
@@ -96,3 +136,23 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/ecmwf_ifs_gph_200.sh
           bash -x scripts/ecmwf_ifs_gph_200.sh
+
+      - name: Commit and push ECMWF IFS 200mb graphics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          
+          if [ -d "$TARGET_FOLDER" ]; then
+            git add "$TARGET_FOLDER"
+            if ! git diff --cached --quiet; then
+              git commit -m "ECMWF IFS 200mb Geopotential Height All Regions Updated"
+              for i in 1 2 3 4 5; do
+                git pull --rebase -X theirs origin main && git push origin main && break
+                sleep 3
+              done
+            fi
+          else
+            echo "Warning: $TARGET_FOLDER does not exist"
+          fi

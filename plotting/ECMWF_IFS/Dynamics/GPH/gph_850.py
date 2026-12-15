@@ -574,5 +574,5 @@ for i in range(0, len(ds['step']), 1):
         
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
 
-target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850")
-commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height All Regions Updated")
+#target_folder_850 = os.path.join(repo_root, "Graphics/ECMWF IFS/Dynamics/Geopotential Height/850")
+#commit_and_push(target_folder_850, "ECMWF IFS 850mb Geopotential Height All Regions Updated")
