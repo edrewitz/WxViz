@@ -15,8 +15,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
-import shutil
-
+import gc
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
@@ -309,7 +308,9 @@ for i in range(0, len(ds['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_na}/{filename}", bbox_inches='tight')
     
-    plt.close(fig)
+    fig.clf()
+    plt.close('all')
+    gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height North America Saved To: f:{target_folder_na}")
 
@@ -441,7 +442,9 @@ for i in range(0, len(ds['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_conus}/{filename}", bbox_inches='tight')
     
-    plt.close(fig)
+    fig.clf()
+    plt.close('all')
+    gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height CONUS Saved To: f:{target_folder_conus}")
 
@@ -565,7 +568,9 @@ for i in range(0, len(ds['step']), 1):
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_eu}/{filename}", bbox_inches='tight')
     
-    plt.close(fig)
+    fig.clf()
+    plt.close('all')
+    gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree 850mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
 
