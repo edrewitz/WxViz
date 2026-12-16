@@ -547,7 +547,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=5, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -558,7 +558,7 @@ for i in range(0, len(ds['step']), 1):
             -0.001, 
             f"Plot Created by Eric J. Drewitz at {now.strftime('%m/%d %H:%M')} UTC - Powered by WxData", 
             transform=ax.transAxes, 
-            fontsize=5, 
+            fontsize=4, 
             fontweight='bold', 
             bbox=dict(boxstyle='round', 
                     facecolor='bisque'),
