@@ -48,7 +48,7 @@ os.makedirs(target_folder_eu, exist_ok=True)
 #### DOWNLOAD GFS 0.25x0.25 200 MB GEOPOTENTIAL HEIGHT ####
 ###########################################################
 
-### SOURCE: NCEP/NOMADS ###
+### SOURCE: Amazon Web Services ###
 
 # Ingest our data (Default Settings in WxData GFS0P25 Client)
 # Western Bound = -180 (180°W)
@@ -59,7 +59,7 @@ os.makedirs(target_folder_eu, exist_ok=True)
 ds = gfs_0p25(variables=['geopotential height'],
               levels=[200],
               clear_data=True,
-              source='noaa',
+              source='aws',
               custom_directory=f"{repo_root}/GFS/GPH_200")
 
 
