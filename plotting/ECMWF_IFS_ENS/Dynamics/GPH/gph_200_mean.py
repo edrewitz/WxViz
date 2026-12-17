@@ -547,7 +547,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=5, 
+                    fontsize=4, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
