@@ -34,8 +34,8 @@ jobs:
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/gfs_gph_500.sh
-          bash -x scripts/gfs_gph_500.sh
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_500.sh
+          bash -x scripts/GFS0P25/gfs_gph_500.sh
 
       - name: Commit and push GFS 500mb graphics
         run: |
@@ -93,8 +93,8 @@ jobs:
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/gfs_gph_850.sh
-          bash -x scripts/gfs_gph_850.sh
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_850.sh
+          bash -x scripts/GFS0P25/gfs_gph_850.sh
 
       - name: Commit and push GFS 850mb graphics
         run: |
@@ -152,8 +152,8 @@ jobs:
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/gfs_gph_200.sh
-          bash -x scripts/gfs_gph_200.sh
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_200.sh
+          bash -x scripts/GFS0P25/gfs_gph_200.sh
 
       - name: Commit and push GFS 200mb graphics
         run: |
