@@ -127,7 +127,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 45, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -139,7 +139,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 41, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -261,7 +261,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 45, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -273,7 +273,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 41, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -392,22 +392,10 @@ for i in range(0, len(ds['step']), 1):
                    color='navajowhite', 
                    zorder=1)
     
-    # 850mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(115, 174, 4), 
-                   transform=ccrs.PlateCarree(), 
-                   colors='black', 
-                   linewidths=0.75)
-    
-    # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
-    
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 45, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -419,7 +407,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 41, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -533,7 +521,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 45, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -545,7 +533,7 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-40, 41, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
