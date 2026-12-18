@@ -15,6 +15,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
+import metpy.calc as mpcalc
 import gc
 
 from matplotlib.colors import LinearSegmentedColormap
@@ -127,8 +128,8 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 45, 5), 
+                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   levels=np.arange(-30, 35, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -140,7 +141,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 41, 1), 
+                   levels=np.arange(-30, 31, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -150,7 +151,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-40, 45, 5))
+                 ticks=np.arange(-30, 35, 5))
     
 
     # Plot title
@@ -261,8 +262,8 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 45, 5), 
+                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   levels=np.arange(-30, 35, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -274,7 +275,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 41, 1), 
+                   levels=np.arange(-30, 31, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -284,7 +285,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-40, 45, 5))
+                 ticks=np.arange(-30, 35, 5))
     
 
     # Plot title
@@ -395,8 +396,8 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 45, 5), 
+                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   levels=np.arange(-30, 35, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -408,7 +409,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 41, 1), 
+                   levels=np.arange(-30, 31, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -418,7 +419,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-40, 45, 5))
+                 ticks=np.arange(-30, 35, 5))
     
 
     # Plot title
@@ -521,8 +522,8 @@ for i in range(0, len(ds['step']), 1):
     # 850mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 45, 5), 
+                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   levels=np.arange(-30, 35, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -534,7 +535,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-40, 41, 1), 
+                   levels=np.arange(-30, 31, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -544,12 +545,12 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-40, 45, 5))
+                 ticks=np.arange(-30, 35, 5))
     
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE ENSEMBLE MEAN 850 MB TEMPERATURE [°C]", 
-                   fontsize=6, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -564,7 +565,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=7, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
