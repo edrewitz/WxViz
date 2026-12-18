@@ -40,6 +40,7 @@ jobs:
       - name: Commit and push ECMWF IFS 850mb Temperature Graphics
         run: |
           set -e
+          git restore --worktree -- scripts/ECMWF_IFS/ecmwf_ifs_temp_850.sh
           TARGET_FOLDER="Graphics/ECMWF IFS/Temperature/850/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
@@ -99,6 +100,7 @@ jobs:
       - name: Commit and push ECMWF IFS 2-Meter Temperature Graphics
         run: |
           set -e
+          git restore --worktree -- scripts/ECMWF_IFS/ecmwf_ifs_temp_2m.sh
           TARGET_FOLDER="Graphics/ECMWF IFS/Temperature/2m/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
