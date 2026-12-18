@@ -30,7 +30,7 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 target_folder_global = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/850/Global")
 target_folder_na = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/850/North America")
 target_folder_conus = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/850/CONUS")
-target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/Europe")
+target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/850/Europe")
 
 
 # Extract the current time in UTC
