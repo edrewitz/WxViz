@@ -40,7 +40,6 @@ jobs:
       - name: Commit and push ECMWF IFS 850mb Temperature Graphics
         run: |
           set -e
-          git restore --worktree -- scripts/ECMWF_IFS/ecmwf_ifs_temp_850.sh
           TARGET_FOLDER="Graphics/ECMWF IFS/Temperature/850/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
@@ -56,14 +55,32 @@ jobs:
           fi
 
           git commit -m "ECMWF IFS 850mb Temperature All Regions Updated"
+
+          # Identify remaining uncommitted changes
+          echo "Git status after commit:"
+          git status --short
+
+          # Temporarily stash remaining tracked-file changes
+          git stash push -m "Temporary ECMWF IFS pipeline changes"
+
+          # Ensure tracked files are clean before rebasing
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "Error: Tracked files remain modified"
+            exit 1
+          fi
+
           for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
             if git pull --rebase origin main && git push origin main; then
               echo "Successfully pushed!"
               exit 0
             fi
-            git rebase --abort || true
+
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
+
           echo "Failed to push after 5 attempts"
           exit 1
 
@@ -100,7 +117,6 @@ jobs:
       - name: Commit and push ECMWF IFS 2-Meter Temperature Graphics
         run: |
           set -e
-          git restore --worktree -- scripts/ECMWF_IFS/ecmwf_ifs_temp_2m.sh
           TARGET_FOLDER="Graphics/ECMWF IFS/Temperature/2m/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
@@ -115,15 +131,33 @@ jobs:
             exit 0
           fi
 
-          git commit -m "ECMWF IFS 2-Meter Temperature All Regions Updated"
+          git commit -m "ECMWF IFS 2-meter Temperature All Regions Updated"
+
+          # Identify remaining uncommitted changes
+          echo "Git status after commit:"
+          git status --short
+
+          # Temporarily stash remaining tracked-file changes
+          git stash push -m "Temporary ECMWF IFS pipeline changes"
+
+          # Ensure tracked files are clean before rebasing
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "Error: Tracked files remain modified"
+            exit 1
+          fi
+
           for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
             if git pull --rebase origin main && git push origin main; then
               echo "Successfully pushed!"
               exit 0
             fi
-            git rebase --abort || true
+
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
+
           echo "Failed to push after 5 attempts"
           exit 1
 
