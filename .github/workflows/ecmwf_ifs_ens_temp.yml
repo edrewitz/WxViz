@@ -31,7 +31,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Run ECMWF IFS Ensemble Geopotential Height Pipeline Shell Script
+      - name: Run ECMWF IFS Ensemble Temperature Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/ECMWF_IFS_ENS/ecmwf_ifs_ens_temp_850.sh
@@ -41,6 +41,65 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -f "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          git commit -m "ECMWF IFS Ensemble 850mb Temperature All Regions Updated"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Successfully pushed!"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
+
+  ecmwf_ifs_ens_temp_2m:
+    needs: ecmwf_ifs_ens_temp_850
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run ECMWF IFS Ensemble Temperature Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/ECMWF_IFS_ENS/ecmwf_ifs_ens_temp_2m.sh
+          bash -x scripts/ECMWF_IFS_ENS/ecmwf_ifs_ens_temp_2m.sh
+
+      - name: Commit and push ECMWF IFS Ensemble 2-Meter Temperature Graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/2m/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"

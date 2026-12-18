@@ -29,8 +29,8 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 target_folder_global = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/Global")
 target_folder_na = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/North America")
-target_folder_conus = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/850/CONUS")
-target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/850/Europe")
+target_folder_conus = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/CONUS")
+target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/850/Europe")
 
 
 # Extract the current time in UTC
@@ -336,9 +336,9 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature Global Saved To: f:{target_folder_na}")
+print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature North America Saved To: f:{target_folder_na}")
 
-#### 850 MB ####
+#### CONUS ####
 # Clears out old image files if they exist
 try:
     for file in os.listdir(f"{target_folder_conus}"):
@@ -482,7 +482,7 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature Global Saved To: f:{target_folder_conus}")
+print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature CONUS Saved To: f:{target_folder_conus}")
 
 #### EUROPE ####
 # Clears out old image files if they exist
@@ -608,4 +608,4 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature Global Saved To: f:{target_folder_eu}")
+print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 850mb Temperature Europe Saved To: f:{target_folder_eu}")
