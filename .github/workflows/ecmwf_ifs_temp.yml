@@ -93,13 +93,13 @@ jobs:
       - name: Run ECMWF IFS Temperature Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/ECMWF_IFS_ENS/ecmwf_ifs_temp_2m.sh
-          bash -x scripts/ECMWF_IFS_ENS/ecmwf_ifs_temp_2m.sh
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_temp_2m.sh
+          bash -x scripts/ECMWF_IFS/ecmwf_ifs_temp_2m.sh
 
       - name: Commit and push ECMWF IFS 2-Meter Temperature Graphics
         run: |
           set -e
-          TARGET_FOLDER="Graphics/ECMWF IFS ENSEMBLE MEAN/Temperature/2m/"
+          TARGET_FOLDER="Graphics/ECMWF IFS/Temperature/2m/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -113,7 +113,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "ECMWF IFS Ensemble 2-Meter Temperature All Regions Updated"
+          git commit -m "ECMWF IFS 2-Meter Temperature All Regions Updated"
           for i in 1 2 3 4 5; do
             if git pull --rebase origin main && git push origin main; then
               echo "Successfully pushed!"
