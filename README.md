@@ -8,3 +8,5 @@
 [![ECMWF IFS - Geopotential Height](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_gph.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_gph.yml)
 
 [![ECMWF IFS ENSEMBLE - Geopotential Height](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ens_gph.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ens_gph.yml)
+
+[![ECMWF IFS ENSEMBLE - Temperature](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ens_temp.yml/badge.svg)](https://github.com/edrewitz/WxViz/actions/workflows/ecmwf_ifs_ens_temp.yml)
