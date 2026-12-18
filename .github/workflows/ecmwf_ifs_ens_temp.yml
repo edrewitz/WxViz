@@ -113,7 +113,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "ECMWF IFS Ensemble 850mb Temperature All Regions Updated"
+          git commit -m "ECMWF IFS Ensemble 2-Meter Temperature All Regions Updated"
           for i in 1 2 3 4 5; do
             if git pull --rebase origin main && git push origin main; then
               echo "Successfully pushed!"

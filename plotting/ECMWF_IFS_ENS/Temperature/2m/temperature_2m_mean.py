@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# This script plots the 50-Member ECMWF IFS Ensemble Mean 850 MB Temperature
+# This script plots the 50-Member ECMWF IFS Ensemble Mean 2-METER Temperature
 
 # This script was written by Eric J. Drewitz
 
@@ -63,9 +63,9 @@ colors = ['indigo',
 
 cmap = LinearSegmentedColormap.from_list("temperature", colors)
 
-############################################################################
-#### DOWNLOAD ECMWF IFS ENSEMBLE 50-MEMBERS 850 MB TEMPERATURE #####
-############################################################################
+#####################################################################
+#### DOWNLOAD ECMWF IFS ENSEMBLE 50-MEMBERS 2-METER TEMPERATURE #####
+#####################################################################
 
 ### SOURCE: Google Cloud ###
 

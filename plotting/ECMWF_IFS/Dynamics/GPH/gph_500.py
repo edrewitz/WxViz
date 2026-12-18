@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# This script plots the ECMWF IFS Geopotential Height Graphics
+# This script plots the ECMWF IFS 500mb Geopotential Height Graphics
 
 # This script was written by Eric J. Drewitz
 
