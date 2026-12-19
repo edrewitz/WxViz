@@ -54,7 +54,6 @@ colors = ['indigo',
           'cyan',
           'green',
           'yellowgreen',
-          'yellow',
           'darkgoldenrod',
           'darkorange',
           'orangered',
@@ -125,7 +124,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 35, 5), 
+                   levels=np.arange(-20, 25, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -137,7 +136,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -147,7 +146,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 35, 5))
+                 ticks=np.arange(-20, 25, 5))
     
 
     # Plot title
@@ -259,7 +258,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 35, 5), 
+                   levels=np.arange(-20, 25, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -271,7 +270,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -281,7 +280,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 35, 5))
+                 ticks=np.arange(-20, 25, 5))
     
 
     # Plot title
@@ -393,7 +392,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 35, 5), 
+                   levels=np.arange(-20, 25, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -405,7 +404,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -415,7 +414,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 35, 5))
+                 ticks=np.arange(-20, 25, 5))
     
 
     # Plot title
@@ -519,7 +518,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 35, 5), 
+                   levels=np.arange(-20, 25, 5), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -531,7 +530,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -541,7 +540,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-30, 35, 5))
+                 ticks=np.arange(-20, 25, 5))
     
 
     # Plot title
