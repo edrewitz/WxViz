@@ -47,6 +47,11 @@ os.makedirs(target_folder_global, exist_ok=True)
 os.makedirs(target_folder_na, exist_ok=True)
 os.makedirs(target_folder_conus, exist_ok=True)
 os.makedirs(target_folder_eu, exist_ok=True)
+os.makedirs(target_folder_sa, exist_ok=True)
+os.makedirs(target_folder_af, exist_ok=True)
+os.makedirs(target_folder_me, exist_ok=True)
+os.makedirs(target_folder_as, exist_ok=True)
+os.makedirs(target_folder_ausnz, exist_ok=True)
 
 #######################################################
 #### DOWNLOAD ECMWF IFS 850 MB GEOPOTENTIAL HEIGHT ####
