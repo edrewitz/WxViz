@@ -34,8 +34,8 @@ jobs:
       - name: Run GFS Temperature Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/GFS/gfs_temp_850.sh
-          bash -x scripts/GFS/gfs_temp_850.sh
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_temp_850.sh
+          bash -x scripts/GFS0P25/gfs_temp_850.sh
 
       - name: Commit and push GFS 850mb Temperature Graphics
         run: |
@@ -111,8 +111,8 @@ jobs:
       - name: Run GFS Temperature Pipeline Shell Script
         shell: bash -l {0}
         run: |
-          sed -i 's/\r$//' scripts/GFS/gfs_temp_2m.sh
-          bash -x scripts/GFS/gfs_temp_2m.sh
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_temp_2m.sh
+          bash -x scripts/GFS0P25/gfs_temp_2m.sh
 
       - name: Commit and push GFS 2-Meter Temperature Graphics
         run: |
