@@ -16,7 +16,7 @@ echo "========================================="
 # Bootstrap micromamba if not already available
 if ! command -v micromamba &> /dev/null; then
   mkdir -p "$HOME/.local/bin"
-  curl -fsSL "https://anaconda.org" \
+  curl -fsSL "https://github.com" \
     | tar -xj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
   export PATH="$HOME/.local/bin:$PATH"
 fi
