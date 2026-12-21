@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WxViz Model Viewer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111827; color: #f3f4f6; margin: 0; padding: 20px; text-align: center; }
+    .controls { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center; margin-bottom: 16px; background: #1f2937; padding: 12px 20px; border-radius: 8px; }
+    select, button { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #fff; cursor: pointer; }
+    input[type="range"] { width: 260px; cursor: pointer; }
+    img { max-width: 100%; max-height: 80vh; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); background: #fff; }
+    .meta { font-size: 13px; color: #9ca3af; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <select id="productSelect"></select>
+    <button id="prevBtn">◀ Prev</button>
+    <input type="range" id="stepSlider" min="0" max="0" value="0" />
+    <button id="nextBtn">Next ▶</button>
+    <span id="frameLabel">Frame 0 / 0</span>
+  </div>
+
+  <div>
+    <img id="mapDisplay" src="" alt="Forecast Map" />
+    <div class="meta" id="fileLabel">Loading manifest...</div>
+  </div>
+
+  <script>
+    let manifest = {};
+    let currentImages = [];
+    let currentIndex = 0;
+
+    const productSelect = document.getElementById("productSelect");
+    const stepSlider = document.getElementById("stepSlider");
+    const mapDisplay = document.getElementById("mapDisplay");
+    const frameLabel = document.getElementById("frameLabel");
+    const fileLabel = document.getElementById("fileLabel");
+
+    function updateFrame(idx) {
+      if (!currentImages.length) return;
+      currentIndex = Math.max(0, Math.min(idx, currentImages.length - 1));
+      stepSlider.value = currentIndex;
+      // encodeURI handles spaces in folder names like "Geopotential Height" or "ECMWF IFS"
+      const path = currentImages[currentIndex];
+      mapDisplay.src = encodeURI(path) + "?t=" + Date.now();
+      frameLabel.textContent = `Frame ${currentIndex + 1} / ${currentImages.length}`;
+      fileLabel.textContent = path;
+    }
+
+    function loadProduct(folder) {
+      currentImages = manifest[folder] || [];
+      stepSlider.max = Math.max(0, currentImages.length - 1);
+      updateFrame(0);
+    }
+
+    fetch("manifest.json?t=" + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        manifest = data;
+        const folders = Object.keys(manifest).sort();
+        folders.forEach(folder => {
+          const opt = document.createElement("option");
+          opt.value = folder;
+          opt.textContent = folder.replace("Graphics/", "");
+          productSelect.appendChild(opt);
+        });
+        if (folders.length > 0) loadProduct(folders[0]);
+      });
+
+    productSelect.addEventListener("change", e => loadProduct(e.target.value));
+    stepSlider.addEventListener("input", e => updateFrame(Number(e.target.value)));
+    document.getElementById("prevBtn").addEventListener("click", () => updateFrame(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => updateFrame(currentIndex + 1));
+
+    // Allow Left/Right arrow keys to scrub forecast hours
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") updateFrame(currentIndex - 1);
+      if (e.key === "ArrowRight") updateFrame(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
