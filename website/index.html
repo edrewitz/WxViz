@@ -150,7 +150,6 @@
 
     // 1. Fetch image list from GitHub API
     async function loadFrames() {
-      // Encode each folder segment individually so slashes remain intact
       const encodedPath = FOLDER_PATH
         .split("/")
         .map(segment => encodeURIComponent(segment))
@@ -181,23 +180,6 @@
           frameLabel.textContent = "No images found";
           return;
         }
-
-        // Configure slider
-        frameSlider.max = frames.length - 1;
-
-        // Preload images in the background for smooth animation
-        frames.forEach(frame => {
-          const img = new Image();
-          img.src = frame.url;
-        });
-
-        // Show first frame
-        showFrame(0);
-      } catch (err) {
-        console.error(err);
-        frameLabel.textContent = "Error loading images";
-      }
-    }
 
         // Configure slider
         frameSlider.max = frames.length - 1;
