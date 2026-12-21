@@ -148,6 +148,7 @@
 
     async function loadFrames() {
       const apiHost = "https://" + ["api", "github", "com"].join(".");
+      const rawHost = "https://" + ["raw", "githubusercontent", "com"].join(".");
       const treeUrl = `${apiHost}/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
 
       try {
@@ -166,7 +167,7 @@
             return {
               name: fileName,
               fHour: fHour,
-              url: `./${encodedPath}`
+              url: `${rawHost}/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`
             };
           })
           .sort((a, b) => a.fHour - b.fHour);
