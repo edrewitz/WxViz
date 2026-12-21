@@ -76,8 +76,9 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 # Northern Bound = 90 (90°N)
 
 
-ds = gfs_0p25(variables=['2-meter temperature'],
-                        level_type='surface',
+ds = gfs_0p25(variables=['temperature'],
+                        level_type='height above ground',
+                        levels=[2],
                         convert_to='fahrenheit',
                         source='aws',
                         clear_data=True,
