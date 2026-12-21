@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WxViz - GFS 500 mb Geopotential Height (Global)</title>
+  <title>WxViz - ECMWF IFS 500 mb Geopotential Height (Global)</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -104,7 +104,7 @@
 </head>
 <body>
 
-  <h2>GFS 500 mb Geopotential Height — Global</h2>
+  <h2>ECMWF IFS 500 mb Geopotential Height — Global</h2>
 
   <div class="controls">
     <button id="prevBtn" title="Previous Frame (Left Arrow)">&#9664; Prev</button>
@@ -123,19 +123,17 @@
   </div>
 
   <div class="viewer">
-    <img id="wxImage" alt="GFS 500 mb Geopotential Height Map" />
+    <img id="wxImage" alt="ECMWF IFS 500 mb Geopotential Height Map" />
   </div>
 
   <div class="hint">Tip: Use Left / Right Arrow keys to step through forecast hours, or Spacebar to Play/Pause.</div>
 
   <script>
-    // GitHub repository details
     const OWNER = "edrewitz";
     const REPO = "WxViz";
     const BRANCH = "main";
-    const FOLDER_PATH = "Graphics/GFS/Dynamics/Geopotential Height/500/Global";
+    const FOLDER_PATH = "Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Global";
 
-    // DOM elements
     const wxImage = document.getElementById("wxImage");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
@@ -148,30 +146,27 @@
     let currentIndex = 0;
     let playInterval = null;
 
-    // 1. Fetch image list from GitHub API
     async function loadFrames() {
-      const encodedPath = FOLDER_PATH
-        .split("/")
-        .map(segment => encodeURIComponent(segment))
-        .join("/");
-
-    const apiUrl = ["https://github.com", "repos", OWNER, REPO, "contents", encodedPath].join("/") + `?ref=${BRANCH}`;
+      const apiHost = "https://" + ["api", "github", "com"].join(".");
+      const treeUrl = `${apiHost}/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
 
       try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) throw new Error(`GitHub API Error: ${response.status}`);
-        const files = await response.json();
+        const response = await fetch(treeUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
 
-        // Filter PNGs and sort by forecast hour (e.g., _f000.png -> 0)
-        frames = files
-          .filter(file => file.name.endsWith(".png"))
-          .map(file => {
-            const match = file.name.match(/_f(\d+)\.png$/);
+        const prefix = FOLDER_PATH + "/";
+        frames = data.tree
+          .filter(item => item.type === "blob" && item.path.startsWith(prefix) && item.path.endsWith(".png"))
+          .map(item => {
+            const fileName = item.path.slice(prefix.length);
+            const match = fileName.match(/_f(\d+)\.png$/);
             const fHour = match ? parseInt(match[1], 10) : 0;
+            const encodedPath = item.path.split("/").map(encodeURIComponent).join("/");
             return {
-              name: file.name,
+              name: fileName,
               fHour: fHour,
-              url: file.download_url
+              url: `./${encodedPath}`
             };
           })
           .sort((a, b) => a.fHour - b.fHour);
@@ -181,16 +176,13 @@
           return;
         }
 
-        // Configure slider
         frameSlider.max = frames.length - 1;
 
-        // Preload images in the background for smooth animation
         frames.forEach(frame => {
           const img = new Image();
           img.src = frame.url;
         });
 
-        // Show first frame
         showFrame(0);
       } catch (err) {
         console.error(err);
@@ -198,11 +190,9 @@
       }
     }
 
-    // 2. Display a specific frame index
     function showFrame(index) {
       if (frames.length === 0) return;
 
-      // Wrap around at ends
       if (index < 0) index = frames.length - 1;
       if (index >= frames.length) index = 0;
 
@@ -214,7 +204,6 @@
       frameLabel.textContent = `F${String(frame.fHour).padStart(3, "0")} (${currentIndex + 1}/${frames.length})`;
     }
 
-    // 3. Play / Pause animation controls
     function togglePlay() {
       if (playInterval) {
         clearInterval(playInterval);
@@ -231,7 +220,6 @@
       }
     }
 
-    // Restart interval if speed changes while playing
     speedSelect.addEventListener("change", () => {
       if (playInterval) {
         togglePlay();
@@ -239,13 +227,11 @@
       }
     });
 
-    // Button & slider listeners
     prevBtn.addEventListener("click", () => showFrame(currentIndex - 1));
     nextBtn.addEventListener("click", () => showFrame(currentIndex + 1));
     playBtn.addEventListener("click", togglePlay);
     frameSlider.addEventListener("input", (e) => showFrame(parseInt(e.target.value, 10)));
 
-    // 4. Keyboard shortcuts (Left/Right arrows + Spacebar)
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -259,7 +245,6 @@
       }
     });
 
-    // Initialize
     loadFrames();
   </script>
 </body>
