@@ -15,12 +15,9 @@ echo "========================================="
 
 # Bootstrap micromamba if not already available
 if ! command -v micromamba &> /dev/null; then
-  mkdir -p "$HOME/.local/bin"
-  BASE_URL="https://github.com"
-  RELEASE_PATH="mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64.tar.bz2"
-  curl -fsSL --retry 5 --retry-delay 2 "${BASE_URL}/${RELEASE_PATH}" \
-    | tar -xj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
-  export PATH="$HOME/.local/bin:$PATH"
+    mkdir -p "$HOME/.local/bin"
+    curl -fsSL "https://micro.mamba.pm/api/micromamba/linux-64/latest" | tar -xvj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
+    export PATH="$HOME/.local/bin:$PATH"
 fi
 
 export MAMBA_ROOT_PREFIX="${RUNNER_TEMP:-$HOME}/micromamba"
