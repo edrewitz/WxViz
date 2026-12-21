@@ -155,7 +155,7 @@
         .map(segment => encodeURIComponent(segment))
         .join("/");
 
-      const apiUrl = `https://github.com{OWNER}/${REPO}/contents/${encodedPath}?ref=${BRANCH}`;
+    const apiUrl = ["https://github.com", "repos", OWNER, REPO, "contents", encodedPath].join("/") + `?ref=${BRANCH}`;
 
       try {
         const response = await fetch(apiUrl);
