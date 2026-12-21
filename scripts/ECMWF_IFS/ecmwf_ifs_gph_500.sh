@@ -16,7 +16,9 @@ echo "========================================="
 # Bootstrap micromamba if not already available
 if ! command -v micromamba &> /dev/null; then
   mkdir -p "$HOME/.local/bin"
-  curl -fsSL "https://anaconda.org" \
+  BASE_URL="https://github.com"
+  RELEASE_PATH="mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64.tar.bz2"
+  curl -fsSL --retry 5 --retry-delay 2 "${BASE_URL}/${RELEASE_PATH}" \
     | tar -xj -C "$HOME/.local/bin" --strip-components=1 bin/micromamba
   export PATH="$HOME/.local/bin:$PATH"
 fi
@@ -29,7 +31,7 @@ echo "Creating $ENV_NAME Environment..."
 echo "Installing wxdata package..."
 echo "========================================="
 
-micromamba create -y -n "$ENV_NAME" -c conda-forge --override-channels python=3.13 wxdata 
+micromamba create -y -n "$ENV_NAME" -c conda-forge --override-channels python=3.13 wxdata
 
 echo "========================================="
 echo "Setup complete! Environment '$ENV_NAME' is ready."
