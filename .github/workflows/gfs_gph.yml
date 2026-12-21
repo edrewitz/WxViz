@@ -31,7 +31,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+      - name: Run GFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_500.sh
@@ -90,7 +90,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+      - name: Run GFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_850.sh
@@ -149,7 +149,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+      - name: Run GFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
         run: |
           sed -i 's/\r$//' scripts/GFS0P25/gfs_gph_200.sh
