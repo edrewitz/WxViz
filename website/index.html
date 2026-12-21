@@ -3,83 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WxViz Model Viewer</title>
+  <title>WxViz - GFS 500 mb Geopotential Height (Global)</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #111827; color: #f3f4f6; margin: 0; padding: 20px; text-align: center; }
-    .controls { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center; margin-bottom: 16px; background: #1f2937; padding: 12px 20px; border-radius: 8px; }
-    select, button { padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #fff; cursor: pointer; }
-    input[type="range"] { width: 260px; cursor: pointer; }
-    img { max-width: 100%; max-height: 80vh; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); background: #fff; }
-    .meta { font-size: 13px; color: #9ca3af; margin-top: 8px; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1e293b;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    button#playBtn.playing {
+      background: #ef4444;
+    }
+
+    input[type="range"] {
+      width: 240px;
+      cursor: pointer;
+    }
+
+    select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    #frameLabel {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .viewer {
+      max-width: 1100px;
+      width: 100%;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+    }
+
+    .viewer img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
 
+  <h2>GFS 500 mb Geopotential Height — Global</h2>
+
   <div class="controls">
-    <select id="productSelect"></select>
-    <button id="prevBtn">◀ Prev</button>
-    <input type="range" id="stepSlider" min="0" max="0" value="0" />
-    <button id="nextBtn">Next ▶</button>
-    <span id="frameLabel">Frame 0 / 0</span>
+    <button id="prevBtn" title="Previous Frame (Left Arrow)">&#9664; Prev</button>
+    <button id="playBtn" title="Play / Pause (Spacebar)">&#9654; Play</button>
+    <button id="nextBtn" title="Next Frame (Right Arrow)">Next &#9654;</button>
+
+    <input type="range" id="frameSlider" min="0" max="0" value="0" />
+    <span id="frameLabel">Loading...</span>
+
+    <label for="speedSelect" style="font-size: 0.85rem;">Speed:</label>
+    <select id="speedSelect">
+      <option value="500">Slow (0.5s)</option>
+      <option value="250" selected>Normal (0.25s)</option>
+      <option value="100">Fast (0.1s)</option>
+    </select>
   </div>
 
-  <div>
-    <img id="mapDisplay" src="" alt="Forecast Map" />
-    <div class="meta" id="fileLabel">Loading manifest...</div>
+  <div class="viewer">
+    <img id="wxImage" alt="GFS 500 mb Geopotential Height Map" />
   </div>
+
+  <div class="hint">Tip: Use Left / Right Arrow keys to step through forecast hours, or Spacebar to Play/Pause.</div>
 
   <script>
-    let manifest = {};
-    let currentImages = [];
-    let currentIndex = 0;
+    // GitHub repository details
+    const OWNER = "edrewitz";
+    const REPO = "WxViz";
+    const BRANCH = "main";
+    const FOLDER_PATH = "Graphics/GFS/Dynamics/Geopotential Height/500/Global";
 
-    const productSelect = document.getElementById("productSelect");
-    const stepSlider = document.getElementById("stepSlider");
-    const mapDisplay = document.getElementById("mapDisplay");
+    // DOM elements
+    const wxImage = document.getElementById("wxImage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const playBtn = document.getElementById("playBtn");
+    const frameSlider = document.getElementById("frameSlider");
     const frameLabel = document.getElementById("frameLabel");
-    const fileLabel = document.getElementById("fileLabel");
+    const speedSelect = document.getElementById("speedSelect");
 
-    function updateFrame(idx) {
-      if (!currentImages.length) return;
-      currentIndex = Math.max(0, Math.min(idx, currentImages.length - 1));
-      stepSlider.value = currentIndex;
-      // encodeURI handles spaces in folder names like "Geopotential Height" or "ECMWF IFS"
-      const path = currentImages[currentIndex];
-      mapDisplay.src = encodeURI(path) + "?t=" + Date.now();
-      frameLabel.textContent = `Frame ${currentIndex + 1} / ${currentImages.length}`;
-      fileLabel.textContent = path;
-    }
+    let frames = [];
+    let currentIndex = 0;
+    let playInterval = null;
 
-    function loadProduct(folder) {
-      currentImages = manifest[folder] || [];
-      stepSlider.max = Math.max(0, currentImages.length - 1);
-      updateFrame(0);
-    }
+    // 1. Fetch image list from GitHub API
+    async function loadFrames() {
+      const apiUrl = `https://github.com{OWNER}/${REPO}/contents/${encodeURIComponent(FOLDER_PATH)}?ref=${BRANCH}`;
 
-    fetch("manifest.json?t=" + Date.now())
-      .then(res => res.json())
-      .then(data => {
-        manifest = data;
-        const folders = Object.keys(manifest).sort();
-        folders.forEach(folder => {
-          const opt = document.createElement("option");
-          opt.value = folder;
-          opt.textContent = folder.replace("Graphics/", "");
-          productSelect.appendChild(opt);
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error(`GitHub API Error: ${response.status}`);
+        const files = await response.json();
+
+        // Filter PNGs and sort by forecast hour (e.g., _f000.png -> 0)
+        frames = files
+          .filter(file => file.name.endsWith(".png"))
+          .map(file => {
+            const match = file.name.match(/_f(\d+)\.png$/);
+            const fHour = match ? parseInt(match[1], 10) : 0;
+            return {
+              name: file.name,
+              fHour: fHour,
+              url: file.download_url
+            };
+          })
+          .sort((a, b) => a.fHour - b.fHour);
+
+        if (frames.length === 0) {
+          frameLabel.textContent = "No images found";
+          return;
+        }
+
+        // Configure slider
+        frameSlider.max = frames.length - 1;
+
+        // Preload images in the background for smooth animation
+        frames.forEach(frame => {
+          const img = new Image();
+          img.src = frame.url;
         });
-        if (folders.length > 0) loadProduct(folders[0]);
-      });
 
-    productSelect.addEventListener("change", e => loadProduct(e.target.value));
-    stepSlider.addEventListener("input", e => updateFrame(Number(e.target.value)));
-    document.getElementById("prevBtn").addEventListener("click", () => updateFrame(currentIndex - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateFrame(currentIndex + 1));
+        // Show first frame
+        showFrame(0);
+      } catch (err) {
+        console.error(err);
+        frameLabel.textContent = "Error loading images";
+      }
+    }
 
-    // Allow Left/Right arrow keys to scrub forecast hours
-    document.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") updateFrame(currentIndex - 1);
-      if (e.key === "ArrowRight") updateFrame(currentIndex + 1);
+    // 2. Display a specific frame index
+    function showFrame(index) {
+      if (frames.length === 0) return;
+
+      // Wrap around at ends
+      if (index < 0) index = frames.length - 1;
+      if (index >= frames.length) index = 0;
+
+      currentIndex = index;
+      const frame = frames[currentIndex];
+
+      wxImage.src = frame.url;
+      frameSlider.value = currentIndex;
+      frameLabel.textContent = `F${String(frame.fHour).padStart(3, "0")} (${currentIndex + 1}/${frames.length})`;
+    }
+
+    // 3. Play / Pause animation controls
+    function togglePlay() {
+      if (playInterval) {
+        clearInterval(playInterval);
+        playInterval = null;
+        playBtn.innerHTML = "&#9654; Play";
+        playBtn.classList.remove("playing");
+      } else {
+        playBtn.innerHTML = "&#10074;&#10074; Pause";
+        playBtn.classList.add("playing");
+        const delay = parseInt(speedSelect.value, 10);
+        playInterval = setInterval(() => {
+          showFrame(currentIndex + 1);
+        }, delay);
+      }
+    }
+
+    // Restart interval if speed changes while playing
+    speedSelect.addEventListener("change", () => {
+      if (playInterval) {
+        togglePlay();
+        togglePlay();
+      }
     });
+
+    // Button & slider listeners
+    prevBtn.addEventListener("click", () => showFrame(currentIndex - 1));
+    nextBtn.addEventListener("click", () => showFrame(currentIndex + 1));
+    playBtn.addEventListener("click", togglePlay);
+    frameSlider.addEventListener("input", (e) => showFrame(parseInt(e.target.value, 10)));
+
+    // 4. Keyboard shortcuts (Left/Right arrows + Spacebar)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showFrame(currentIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        showFrame(currentIndex + 1);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    // Initialize
+    loadFrames();
   </script>
 </body>
 </html>

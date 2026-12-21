@@ -5,17 +5,31 @@
 *.ipynb text eol=lf
 
 # Shell scripts (Must be LF to run properly in Linux/CI environments)
-*.sh text eol=lf
-*.bash text eol=lf
-*.zsh text eol=lf
+*.sh text eol=lf diff=shell
+*.bash text eol=lf diff=shell
+*.zsh text eol=lf diff=shell
 
 # YAML / GitHub Actions
 *.yml text eol=lf
 *.yaml text eol=lf
 
+# Web (HTML, CSS, JavaScript)
+*.html text eol=lf diff=html
+*.htm text eol=lf diff=html
+*.css text eol=lf diff=css
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+
+# GitHub Linguist Language Detection
 *.py linguist-detectable=true
 *.sh linguist-detectable=true
 *.bash linguist-detectable=true
 *.yml linguist-detectable=true
 *.yaml linguist-detectable=true
 *.html linguist-detectable=true
+*.htm linguist-detectable=true
+*.css linguist-detectable=true
+*.js linguist-detectable=true
+*.mjs linguist-detectable=true
+*.cjs linguist-detectable=true
