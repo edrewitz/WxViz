@@ -18,12 +18,10 @@ import pandas as pd
 import gc
 import shutil
 
-
 from datetime import(
     datetime, 
     timedelta, 
-    UTC,
-    timezone
+    UTC
 )
 from pathlib import Path
 from wxdata import gfs_0p25
@@ -616,7 +614,7 @@ for base_path in base_paths:
                 # Parse folder name and explicitly set it to UTC (offset-aware)
                 run_time = datetime.strptime(
                     f"{date_dir.name} {hour_dir.name}", "%m %d %Y %H"
-                ).replace(tzinfo=timezone.utc)
+                )
             except ValueError:
                 continue
 
