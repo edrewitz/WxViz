@@ -7,6 +7,7 @@ const modelSelect = document.getElementById("modelSelect");
 const varSelect = document.getElementById("varSelect");
 const levelSelect = document.getElementById("levelSelect");
 const regionSelect = document.getElementById("regionSelect");
+const runSelect = document.getElementById("runSelect"); // 1. Grab the new dropdown
 
 const wxImage = document.getElementById("wxImage");
 const prevBtn = document.getElementById("prevBtn");
@@ -16,7 +17,7 @@ const frameSlider = document.getElementById("frameSlider");
 const frameLabel = document.getElementById("frameLabel");
 const speedSelect = document.getElementById("speedSelect");
 
-// Nested catalog: catalog[model][variable][level][region] = [ { name, fHour, url }, ... ]
+// 2. Updated nested catalog: catalog[model][variable][level][region][run] = [ { name, fHour, url }, ... ]
 let catalog = {};
 let frames = [];
 let currentIndex = 0;
@@ -38,40 +39,49 @@ async function initCatalog() {
       .filter(item => item.type === "blob" && item.path.startsWith("Graphics/") && item.path.endsWith(".png"))
       .forEach(item => {
         const parts = item.path.split("/");
-        if (parts.length < 6) return;
+        // Minimum parts is now 8: Graphics / Model / Var / Level / Region / Date / Hour / file.png
+        if (parts.length < 8) return;
 
+        // 3. Extract folders from the end using updated offsets
         const model = parts[1];
         const fileName = parts[parts.length - 1];
-        const region = parts[parts.length - 2];
-        const level = parts[parts.length - 3];
+        const runHour = parts[parts.length - 2];               // e.g. "00"
+        const runDate = parts[parts.length - 3];               // e.g. "12 22 2026"
+        const region = parts[parts.length - 4];                // e.g. "CONUS"
+        const level = parts[parts.length - 5];                 // e.g. "200"
 
-        // Handles both:
-        // 7 parts: Graphics / Model / Category / Variable / Level / Region / file.png
-        // 6 parts: Graphics / Model / Variable / Level / Region / file.png
-        const varParts = parts.slice(2, parts.length - 3);
+        // Format "12 22 2026" + "00" -> "12/22/2026 00Z"
+        const runLabel = `${runDate.replace(/ /g, "/")} ${runHour}Z`;
+
+        // Slice stops at -5 now instead of -3
+        const varParts = parts.slice(2, parts.length - 5);
         const varLabel = varParts.join(" — ");
 
         const match = fileName.match(/_f(\d+)\.png$/);
         const fHour = match ? parseInt(match[1], 10) : 0;
         const encodedPath = parts.map(encodeURIComponent).join("/");
 
+        // 4. Build the extra nesting layer for [runLabel]
         catalog[model] ??= {};
         catalog[model][varLabel] ??= {};
         catalog[model][varLabel][level] ??= {};
-        catalog[model][varLabel][level][region] ??= [];
+        catalog[model][varLabel][level][region] ??= {};
+        catalog[model][varLabel][level][region][runLabel] ??= [];
 
-        catalog[model][varLabel][level][region].push({
+        catalog[model][varLabel][level][region][runLabel].push({
           name: fileName,
           fHour: fHour,
           url: `${rawHost}/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`
         });
       });
 
-    // Sort frames in every bucket by forecast hour
+    // 5. Add one extra Object.values() loop to sort frames inside each run
     Object.values(catalog).forEach(vars =>
       Object.values(vars).forEach(levels =>
         Object.values(levels).forEach(regions =>
-          Object.values(regions).forEach(list => list.sort((a, b) => a.fHour - b.fHour))
+          Object.values(regions).forEach(runs =>
+            Object.values(runs).forEach(list => list.sort((a, b) => a.fHour - b.fHour))
+          )
         )
       )
     );
@@ -109,7 +119,6 @@ function populateSelect(selectEl, options, preferredValue) {
 }
 
 function sortLevels(a, b) {
-  // Keep surface levels (like "2m" or "10m") at the top before pressure levels
   const isSurfaceA = /m$/i.test(a) || a.toLowerCase() === "surface";
   const isSurfaceB = /m$/i.test(b) || b.toLowerCase() === "surface";
   if (isSurfaceA && !isSurfaceB) return -1;
@@ -118,6 +127,14 @@ function sortLevels(a, b) {
   const numA = parseFloat(a);
   const numB = parseFloat(b);
   return !isNaN(numA) && !isNaN(numB) ? numB - numA : a.localeCompare(b);
+}
+
+// 6. Helper to convert "MM/DD/YYYY HHZ" into a comparable timestamp
+function parseRunTimestamp(runStr) {
+  const [datePart, hourPart] = runStr.split(" ");
+  const [month, day, year] = datePart.split("/").map(Number);
+  const hour = parseInt(hourPart, 10);
+  return Date.UTC(year, month - 1, day, hour);
 }
 
 function onModelChange() {
@@ -138,17 +155,30 @@ function onLevelChange() {
   onRegionChange();
 }
 
+// 7. Region change now populates the Run dropdown instead of loading images directly
 function onRegionChange() {
+  const runs = Object.keys(
+    catalog[modelSelect.value]?.[varSelect.value]?.[levelSelect.value]?.[regionSelect.value] || {}
+  ).sort((a, b) => parseRunTimestamp(b) - parseRunTimestamp(a)); // Sort newest run first
+
+  // Default to runs[0] (the latest available model cycle)
+  populateSelect(runSelect, runs, runs[0]);
+  onRunChange();
+}
+
+// 8. Run change now loads the frames and updates the chart title
+function onRunChange() {
   const model = modelSelect.value;
   const variable = varSelect.value;
   const level = levelSelect.value;
   const region = regionSelect.value;
+  const run = runSelect.value;
 
   const previousHour = frames[currentIndex]?.fHour ?? 0;
-  frames = catalog[model]?.[variable]?.[level]?.[region] || [];
+  frames = catalog[model]?.[variable]?.[level]?.[region]?.[run] || [];
 
   const levelText = /^\d+$/.test(level) ? `${level} mb` : level;
-  chartTitle.textContent = `${model} ${levelText} ${variable.split(" — ").pop()} — ${region}`;
+  chartTitle.textContent = `${model} (${run}) ${levelText} ${variable.split(" — ").pop()} — ${region}`;
 
   if (frames.length === 0) {
     frameLabel.textContent = "No images found";
@@ -184,10 +214,10 @@ function togglePlay() {
   if (playInterval) {
     clearInterval(playInterval);
     playInterval = null;
-    playBtn.innerHTML = "&#9654; Play";
+    playBtn.innerHTML = "▶ Play";
     playBtn.classList.remove("playing");
   } else {
-    playBtn.innerHTML = "&#10074;&#10074; Pause";
+    playBtn.innerHTML = "❚❚ Pause";
     playBtn.classList.add("playing");
     const delay = parseInt(speedSelect.value, 10);
     playInterval = setInterval(() => {
@@ -196,11 +226,12 @@ function togglePlay() {
   }
 }
 
-// Dropdown listeners
+// 9. Attach listener for the new runSelect dropdown
 modelSelect.addEventListener("change", onModelChange);
 varSelect.addEventListener("change", onVarChange);
 levelSelect.addEventListener("change", onLevelChange);
 regionSelect.addEventListener("change", onRegionChange);
+runSelect.addEventListener("change", onRunChange);
 
 // Playback listeners
 speedSelect.addEventListener("change", () => {
