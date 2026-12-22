@@ -54,8 +54,7 @@ async function initCatalog() {
         const runLabel = `${runDate.replace(/ /g, "/")} ${runHour}Z`;
 
         // Slice stops at -5 now instead of -3
-        const varParts = parts.slice(2, parts.length - 5);
-        const varLabel = varParts.join(" — ");
+        const varLabel = parts[parts.length - 6];
 
         const match = fileName.match(/_f(\d+)\.png$/);
         const fHour = match ? parseInt(match[1], 10) : 0;
