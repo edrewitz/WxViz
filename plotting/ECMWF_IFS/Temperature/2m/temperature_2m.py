@@ -17,43 +17,19 @@ import numpy as np
 import pandas as pd
 import metpy.calc as mpcalc
 import gc
+import shutil
 
 from matplotlib.colors import LinearSegmentedColormap
-from datetime import datetime, timedelta, UTC
+from datetime import(
+    datetime, 
+    timedelta, 
+    UTC
+)
 from pathlib import Path
 from wxdata import ecmwf_ifs
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
-
-### IMAGE PATHS ###
-
-target_folder_global = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Global")
-target_folder_na = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/North America")
-target_folder_conus = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/CONUS")
-target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Europe")
-target_folder_sa = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/South America")
-target_folder_af = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Africa")
-target_folder_me = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Middle East")
-target_folder_as = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Asia")
-target_folder_ausnz = os.path.join(repo_root, "Graphics/ECMWF IFS/Temperature/2m/Australia New Zealand")
-
-# Extract the current time in UTC
-now = datetime.now(UTC)
-
-# Set all of our text to bold using matplotlib rcParams
-mpl.rcParams['font.weight'] = 'bold'
-
-# Create our graphics directories
-os.makedirs(target_folder_global, exist_ok=True)
-os.makedirs(target_folder_na, exist_ok=True)
-os.makedirs(target_folder_conus, exist_ok=True)
-os.makedirs(target_folder_eu, exist_ok=True)
-os.makedirs(target_folder_sa, exist_ok=True)
-os.makedirs(target_folder_af, exist_ok=True)
-os.makedirs(target_folder_me, exist_ok=True)
-os.makedirs(target_folder_as, exist_ok=True)
-os.makedirs(target_folder_ausnz, exist_ok=True)
 
 ### CREATE CUSTOM COLORMAP ###
 
@@ -93,6 +69,36 @@ ds = ecmwf_ifs(variables=['2-meter temperature'],
                         custom_directory=f"{repo_root}/ECMWF_IFS/T_2m")
 
 
+runtime = pd.to_datetime(ds['valid_time'].values)
+
+### IMAGE PATHS ###
+
+target_folder_global = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_na = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_conus = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_eu = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_sa = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/South America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_af = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Africa/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_me = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_as = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ausnz = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+
+# Extract the current time in UTC
+now = datetime.now(UTC)
+
+# Set all of our text to bold using matplotlib rcParams
+mpl.rcParams['font.weight'] = 'bold'
+
+# Create our graphics directories
+os.makedirs(target_folder_global, exist_ok=True)
+os.makedirs(target_folder_na, exist_ok=True)
+os.makedirs(target_folder_conus, exist_ok=True)
+os.makedirs(target_folder_eu, exist_ok=True)
+os.makedirs(target_folder_sa, exist_ok=True)
+os.makedirs(target_folder_af, exist_ok=True)
+os.makedirs(target_folder_me, exist_ok=True)
+os.makedirs(target_folder_as, exist_ok=True)
+os.makedirs(target_folder_ausnz, exist_ok=True)
 
 #### GLOBAL ####
 # Clears out old image files if they exist
@@ -1234,3 +1240,43 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree 2m Temperature Australia New Zealand Saved To: f:{target_folder_ausnz}")
+
+
+### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+
+cutoff = runtime - timedelta(hours=24)
+
+base_paths = [Path(f"Graphics/ECMWF IFS/Temperature/2m/Global/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/North America/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/CONUS/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/Europe/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/South America/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/Africa/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/Middle East/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/Asia/"),
+              Path(f"Graphics/ECMWF IFS/Temperature/2m/Australia New Zealand/")]
+
+for base_path in base_paths:
+    for date_dir in base_path.iterdir():
+        if not date_dir.is_dir():
+            continue
+
+        for hour_dir in date_dir.iterdir():
+            if not hour_dir.is_dir():
+                continue
+
+            try:
+                # Parse folder name and explicitly set it to UTC (offset-aware)
+                run_time = datetime.strptime(
+                    f"{date_dir.name} {hour_dir.name}", "%m %d %Y %H"
+                )
+            except ValueError:
+                continue
+
+            if run_time < cutoff:
+                shutil.rmtree(hour_dir)
+                print(f"Deleted expired run folder: {hour_dir}")
+
+        # Remove the date folder if all run hour subfolders inside it were deleted
+        if not any(date_dir.iterdir()):
+            date_dir.rmdir()

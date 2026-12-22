@@ -16,35 +16,19 @@ import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
 import gc
+import shutil
 
-
-from datetime import datetime, timedelta, UTC
+from datetime import(
+    datetime, 
+    timedelta, 
+    UTC
+)
 from pathlib import Path
 from wxdata import ecmwf_ifs_ens
 
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
-
-### IMAGE PATHS ###
-
-target_folder_global = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Global")
-target_folder_na = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/North America")
-target_folder_conus = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/CONUS")
-target_folder_eu = os.path.join(repo_root, "Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Europe")
-
-
-# Extract the current time in UTC
-now = datetime.now(UTC)
-
-# Set all of our text to bold using matplotlib rcParams
-mpl.rcParams['font.weight'] = 'bold'
-
-# Create our graphics directories
-os.makedirs(target_folder_global, exist_ok=True)
-os.makedirs(target_folder_na, exist_ok=True)
-os.makedirs(target_folder_conus, exist_ok=True)
-os.makedirs(target_folder_eu, exist_ok=True)
 
 ############################################################################
 #### DOWNLOAD ECMWF IFS ENSEMBLE 50-MEMBERS 200 MB GEOPOTENTIAL HEIGHT #####
@@ -65,7 +49,28 @@ ds = ecmwf_ifs_ens(variables=['geopotential height'],
                         clear_data=True,
                         custom_directory=f"{repo_root}/ECMWF_IFS_ENS/GPH_200")
 
+runtime = pd.to_datetime(ds['valid_time'].values)
 
+
+### IMAGE PATHS ###
+
+target_folder_global = os.path.join(repo_root, f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_na = os.path.join(repo_root, f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_conus = os.path.join(repo_root, f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_eu = os.path.join(repo_root, f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+
+
+# Extract the current time in UTC
+now = datetime.now(UTC)
+
+# Set all of our text to bold using matplotlib rcParams
+mpl.rcParams['font.weight'] = 'bold'
+
+# Create our graphics directories
+os.makedirs(target_folder_global, exist_ok=True)
+os.makedirs(target_folder_na, exist_ok=True)
+os.makedirs(target_folder_conus, exist_ok=True)
+os.makedirs(target_folder_eu, exist_ok=True)
 
 # Find 50-Member Ensemble Mean
 ds = ds.mean(dim='number')
@@ -580,3 +585,37 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"ECMWF IFS 0.25x0.25 Degree Ensemble Mean 200mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
+
+### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+
+cutoff = runtime - timedelta(hours=24)
+
+base_paths = [Path(f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Global/"),
+              Path(f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/North America/"),
+              Path(f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/CONUS/"),
+              Path(f"Graphics/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/200/Europe/")]
+
+for base_path in base_paths:
+    for date_dir in base_path.iterdir():
+        if not date_dir.is_dir():
+            continue
+
+        for hour_dir in date_dir.iterdir():
+            if not hour_dir.is_dir():
+                continue
+
+            try:
+                # Parse folder name and explicitly set it to UTC (offset-aware)
+                run_time = datetime.strptime(
+                    f"{date_dir.name} {hour_dir.name}", "%m %d %Y %H"
+                )
+            except ValueError:
+                continue
+
+            if run_time < cutoff:
+                shutil.rmtree(hour_dir)
+                print(f"Deleted expired run folder: {hour_dir}")
+
+        # Remove the date folder if all run hour subfolders inside it were deleted
+        if not any(date_dir.iterdir()):
+            date_dir.rmdir()
