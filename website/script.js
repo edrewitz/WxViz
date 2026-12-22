@@ -122,7 +122,7 @@ function sortLevels(a, b) {
 
 function onModelChange() {
   const vars = Object.keys(catalog[modelSelect.value] || {}).sort();
-  populateSelect(varSelect, vars, "Dynamics — Geopotential Height");
+  populateSelect(varSelect, vars, "Geopotential Height");
   onVarChange();
 }
 
