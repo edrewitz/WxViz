@@ -200,7 +200,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.4, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -334,7 +334,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.4, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -594,7 +594,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -660,7 +660,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,8))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -727,7 +727,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 2M TEMPERATURE [°F]", 
-                   fontsize=6, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -742,7 +742,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=7, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -786,7 +786,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,8))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -853,7 +853,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 2M TEMPERATURE [°F]", 
-                   fontsize=6, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -868,7 +868,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=7, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -972,7 +972,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -1098,7 +1098,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -1231,7 +1231,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 2M TEMPERATURE [°F]", 
-                   fontsize=6, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1246,7 +1246,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=7, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1380,7 +1380,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -1446,7 +1446,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,10))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -1522,7 +1522,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.7, 
                  pad=0.01,
                  ticks=np.arange(-30, 130, 10))
     
@@ -1664,7 +1664,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(-10, 120, 10))
     
@@ -1806,7 +1806,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(0, 120, 10))
     
@@ -1948,7 +1948,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.45, 
                  pad=0.01,
                  ticks=np.arange(0, 130, 10))
     
@@ -2090,7 +2090,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.375, 
                  pad=0.01,
                  ticks=np.arange(-30, 120, 10))
     
@@ -2156,7 +2156,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,11))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -2232,7 +2232,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.65, 
                  pad=0.01,
                  ticks=np.arange(-20, 120, 10))
     
@@ -2374,7 +2374,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.4, 
                  pad=0.01,
                  ticks=np.arange(-10, 120, 10))
     
@@ -2440,7 +2440,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,11))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -2516,7 +2516,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.65, 
                  pad=0.01,
                  ticks=np.arange(-20, 120, 10))
     
@@ -2658,7 +2658,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.5, 
                  pad=0.01,
                  ticks=np.arange(-30, 110, 10))
     
@@ -2724,7 +2724,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,8))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -2800,7 +2800,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.7, 
                  pad=0.01,
                  ticks=np.arange(10, 120, 10))
     
@@ -2942,7 +2942,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(-30, 110, 10))
     
@@ -3008,7 +3008,7 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,10))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
@@ -3084,7 +3084,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(-10, 120, 10))
     
@@ -3150,13 +3150,13 @@ except Exception as e:
 
 # Create our figure
 for i in range(0, len(ds['step']), 1):
-    fig = plt.figure(figsize=(12,12))
+    fig = plt.figure(figsize=(12,10))
     
     # Create our subplot with a PlateCarree (lat/lon) projection
     ax = fig.add_subplot(1,1,1, projection=ccrs.PlateCarree())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-124, -115, 32.25, 40], ccrs.PlateCarree())
+    ax.set_extent([-124, -114, 32.25, 40], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -3368,7 +3368,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.4, 
                  pad=0.01,
                  ticks=np.arange(-30, 100, 10))
     
@@ -3510,7 +3510,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(30, 100, 10))
     
