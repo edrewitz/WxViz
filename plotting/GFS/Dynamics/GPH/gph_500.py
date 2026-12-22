@@ -16,33 +16,20 @@ import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
 import gc
+import shutil
 
 
-from datetime import datetime, timedelta, UTC
+from datetime import(
+    datetime, 
+    timedelta, 
+    UTC,
+    timezone
+)
 from pathlib import Path
 from wxdata import gfs_0p25
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
-
-### IMAGE PATHS ###
-
-target_folder_global = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/Global")
-target_folder_na = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/North America")
-target_folder_conus = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/CONUS")
-target_folder_eu = os.path.join(repo_root, "Graphics/GFS/Dynamics/Geopotential Height/500/Europe")
-
-# Extract the current time in UTC
-now = datetime.now(UTC)
-
-# Set all of our text to bold using matplotlib rcParams
-mpl.rcParams['font.weight'] = 'bold'
-
-# Create our graphics directories
-os.makedirs(target_folder_global, exist_ok=True)
-os.makedirs(target_folder_na, exist_ok=True)
-os.makedirs(target_folder_conus, exist_ok=True)
-os.makedirs(target_folder_eu, exist_ok=True)
 
 ###########################################################
 #### DOWNLOAD GFS 0.25x0.25 500 MB GEOPOTENTIAL HEIGHT ####
@@ -62,6 +49,27 @@ ds = gfs_0p25(variables=['geopotential height'],
               source='aws',
               custom_directory=f"{repo_root}/GFS/GPH_500")
 
+
+runtime = pd.to_datetime(ds['valid_time'].values)
+
+### IMAGE PATHS ###
+
+target_folder_global = os.path.join(repo_root, f"Graphics/GFS/Dynamics/Geopotential Height/500/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_na = os.path.join(repo_root, f"Graphics/GFS/Dynamics/Geopotential Height/500/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_conus = os.path.join(repo_root, f"Graphics/GFS/Dynamics/Geopotential Height/500/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_eu = os.path.join(repo_root, f"Graphics/GFS/Dynamics/Geopotential Height/500/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+
+# Extract the current time in UTC
+now = datetime.now(UTC)
+
+# Set all of our text to bold using matplotlib rcParams
+mpl.rcParams['font.weight'] = 'bold'
+
+# Create our graphics directories
+os.makedirs(target_folder_global, exist_ok=True)
+os.makedirs(target_folder_na, exist_ok=True)
+os.makedirs(target_folder_conus, exist_ok=True)
+os.makedirs(target_folder_eu, exist_ok=True)
 
 #### GLOBAL ####
 # Clears out old image files if they exist
@@ -585,3 +593,40 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Europe Saved To: f:{target_folder_eu}")
+
+### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+
+cutoff = runtime - timedelta(hours=24)
+
+base_paths = [Path(f"Graphics/GFS/Dynamics/Geopotential Height/500/Global/"),
+              Path(f"Graphics/GFS/Dynamics/Geopotential Height/500/North America/"),
+              Path(f"Graphics/GFS/Dynamics/Geopotential Height/500/CONUS/"),
+              Path(f"Graphics/GFS/Dynamics/Geopotential Height/500/Europe/")]
+
+for base_path in base_paths:
+    # Loop through date folders: e.g., "12 21 2026"
+    for date_dir in base_path.iterdir():
+        if not date_dir.is_dir():
+            continue
+
+        # Loop through cycle hour folders: e.g., "00", "06", "12", "18"
+        for hour_dir in date_dir.iterdir():
+            if not hour_dir.is_dir():
+                continue
+
+            try:
+                # Reconstruct the exact UTC runtime from the two folder names
+                run_str = f"{date_dir.name} {hour_dir.name}"
+                run_time = datetime.strptime(run_str, "%m %d %Y %H").replace(tzinfo=timezone.utc)
+
+                if run_time < cutoff:
+                    print(f"Deleting expired run: {hour_dir}")
+                    shutil.rmtree(hour_dir)
+            except ValueError:
+                # Skips any folders that don't match the "%m %d %Y" / "%H" naming format
+                continue
+
+        # Clean up the parent date folder if all its cycle subfolders were deleted
+        if not any(date_dir.iterdir()):
+            print(f"Deleting empty date folder: {date_dir}")
+            date_dir.rmdir()
