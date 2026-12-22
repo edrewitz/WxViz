@@ -3,13 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WxViz - ECMWF IFS 500 mb Geopotential Height (Global)</title>
+  <title>WxViz - Weather Model Viewer</title>
   <link rel="stylesheet" href="./style.css" />
   <script src="./script.js" defer></script>
 </head>
 <body>
 
-  <h2>ECMWF IFS 500 mb Geopotential Height — Global</h2>
+  <h2 id="chartTitle">WxViz Model Viewer</h2>
+
+  <div class="selectors">
+    <div class="select-group">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="varSelect">Variable</label>
+      <select id="varSelect"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="levelSelect">Level</label>
+      <select id="levelSelect"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="regionSelect">Region</label>
+      <select id="regionSelect"></select>
+    </div>
+  </div>
 
   <div class="controls">
     <button id="prevBtn" title="Previous Frame (Left Arrow)">&#9664; Prev</button>
@@ -28,7 +50,7 @@
   </div>
 
   <div class="viewer">
-    <img id="wxImage" alt="ECMWF IFS 500 mb Geopotential Height Map" />
+    <img id="wxImage" alt="Weather Forecast Map" />
   </div>
 
   <div class="hint">Tip: Use Left / Right Arrow keys to step through forecast hours, or Spacebar to Play/Pause.</div>
