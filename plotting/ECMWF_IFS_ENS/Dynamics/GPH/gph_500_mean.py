@@ -325,7 +325,7 @@ for i in range(0, len(ds['step']), 1):
         
 print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height North America Saved To: f:{target_folder_na}")
 
-#### 500 MB ####
+#### CONUS ####
 # Clears out old image files if they exist
 try:
     for file in os.listdir(f"{target_folder_conus}"):
@@ -403,7 +403,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.4, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
