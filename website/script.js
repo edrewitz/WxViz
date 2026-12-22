@@ -37,19 +37,20 @@ async function initCatalog() {
     data.tree
       .filter(item => item.type === "blob" && item.path.startsWith("Graphics/") && item.path.endsWith(".png"))
       .forEach(item => {
-        // Expected structure:
-        // Graphics / <Model> / <Category> / <Variable> / <Level> / <Region> / <filename>.png
         const parts = item.path.split("/");
-        if (parts.length < 7) return;
+        if (parts.length < 6) return;
 
         const model = parts[1];
-        const category = parts[2];
-        const variable = parts[3];
-        const level = parts[4];
-        const region = parts[5];
         const fileName = parts[parts.length - 1];
+        const region = parts[parts.length - 2];
+        const level = parts[parts.length - 3];
 
-        const varLabel = `${category} — ${variable}`;
+        // Handles both:
+        // 7 parts: Graphics / Model / Category / Variable / Level / Region / file.png
+        // 6 parts: Graphics / Model / Variable / Level / Region / file.png
+        const varParts = parts.slice(2, parts.length - 3);
+        const varLabel = varParts.join(" — ");
+
         const match = fileName.match(/_f(\d+)\.png$/);
         const fHour = match ? parseInt(match[1], 10) : 0;
         const encodedPath = parts.map(encodeURIComponent).join("/");
@@ -107,6 +108,18 @@ function populateSelect(selectEl, options, preferredValue) {
   }
 }
 
+function sortLevels(a, b) {
+  // Keep surface levels (like "2m" or "10m") at the top before pressure levels
+  const isSurfaceA = /m$/i.test(a) || a.toLowerCase() === "surface";
+  const isSurfaceB = /m$/i.test(b) || b.toLowerCase() === "surface";
+  if (isSurfaceA && !isSurfaceB) return -1;
+  if (!isSurfaceA && isSurfaceB) return 1;
+
+  const numA = parseFloat(a);
+  const numB = parseFloat(b);
+  return !isNaN(numA) && !isNaN(numB) ? numB - numA : a.localeCompare(b);
+}
+
 function onModelChange() {
   const vars = Object.keys(catalog[modelSelect.value] || {}).sort();
   populateSelect(varSelect, vars, "Dynamics — Geopotential Height");
@@ -114,11 +127,7 @@ function onModelChange() {
 }
 
 function onVarChange() {
-  const levels = Object.keys(catalog[modelSelect.value]?.[varSelect.value] || {}).sort((a, b) => {
-    const numA = parseFloat(a);
-    const numB = parseFloat(b);
-    return !isNaN(numA) && !isNaN(numB) ? numB - numA : a.localeCompare(b);
-  });
+  const levels = Object.keys(catalog[modelSelect.value]?.[varSelect.value] || {}).sort(sortLevels);
   populateSelect(levelSelect, levels, "500");
   onLevelChange();
 }
@@ -148,13 +157,11 @@ function onRegionChange() {
 
   frameSlider.max = frames.length - 1;
 
-  // Preload images for the active selection
   frames.forEach(frame => {
     const img = new Image();
     img.src = frame.url;
   });
 
-  // Preserve matching forecast hour when switching regions/models
   const matchingIndex = frames.findIndex(f => f.fHour === previousHour);
   showFrame(matchingIndex >= 0 ? matchingIndex : 0);
 }
@@ -209,7 +216,6 @@ playBtn.addEventListener("click", togglePlay);
 frameSlider.addEventListener("input", (e) => showFrame(parseInt(e.target.value, 10)));
 
 document.addEventListener("keydown", (e) => {
-  // Don't hijack arrow keys while user is navigating inside a dropdown
   if (document.activeElement?.tagName === "SELECT") return;
 
   if (e.key === "ArrowLeft") {
