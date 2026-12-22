@@ -604,29 +604,26 @@ base_paths = [Path(f"Graphics/GFS/Dynamics/Geopotential Height/200/Global/"),
               Path(f"Graphics/GFS/Dynamics/Geopotential Height/200/Europe/")]
 
 for base_path in base_paths:
-    # Loop through date folders: e.g., "12 21 2026"
     for date_dir in base_path.iterdir():
         if not date_dir.is_dir():
             continue
 
-        # Loop through cycle hour folders: e.g., "00", "06", "12", "18"
         for hour_dir in date_dir.iterdir():
             if not hour_dir.is_dir():
                 continue
 
             try:
-                # Reconstruct the exact UTC runtime from the two folder names
-                run_str = f"{date_dir.name} {hour_dir.name}"
-                run_time = datetime.strptime(run_str, "%m %d %Y %H").replace(tzinfo=timezone.utc)
-
-                if run_time < cutoff:
-                    print(f"Deleting expired run: {hour_dir}")
-                    shutil.rmtree(hour_dir)
+                # Parse folder name and explicitly set it to UTC (offset-aware)
+                run_time = datetime.strptime(
+                    f"{date_dir.name} {hour_dir.name}", "%m %d %Y %H"
+                ).replace(tzinfo=timezone.utc)
             except ValueError:
-                # Skips any folders that don't match the "%m %d %Y" / "%H" naming format
                 continue
 
-        # Clean up the parent date folder if all its cycle subfolders were deleted
+            if run_time < cutoff:
+                shutil.rmtree(hour_dir)
+                print(f"Deleted expired run folder: {hour_dir}")
+
+        # Remove the date folder if all run hour subfolders inside it were deleted
         if not any(date_dir.iterdir()):
-            print(f"Deleting empty date folder: {date_dir}")
             date_dir.rmdir()
