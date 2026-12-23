@@ -27,6 +27,9 @@ from datetime import datetime, timedelta, UTC
 from pathlib import Path
 from wxdata import ecmwf_ifs
 
+mpl.rcParams['font.weight'] = 'bold'
+plt.rcParams['figure.dpi'] = 200
+plt.rcParams['savefig.dpi'] = 200
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
@@ -66,9 +69,6 @@ target_folder_ausnz = os.path.join(repo_root, f"Graphics/ECMWF IFS/Dynamics/Geop
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
-
-# Set all of our text to bold using matplotlib rcParams
-mpl.rcParams['font.weight'] = 'bold'
 
 # Create our graphics directories
 os.makedirs(target_folder_global, exist_ok=True)
