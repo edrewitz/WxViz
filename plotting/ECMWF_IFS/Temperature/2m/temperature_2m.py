@@ -35,6 +35,10 @@ from shapeography import(
 from pathlib import Path
 from wxdata import ecmwf_ifs
 
+mpl.rcParams['font.weight'] = 'bold'
+plt.rcParams['figure.dpi'] = 200
+plt.rcParams['savefig.dpi'] = 200
+
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
 
@@ -108,9 +112,6 @@ target_folder_ushi = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/2m
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
-
-# Set all of our text to bold using matplotlib rcParams
-mpl.rcParams['font.weight'] = 'bold'
 
 # Create our graphics directories
 os.makedirs(target_folder_global, exist_ok=True)
@@ -293,7 +294,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.STATES.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -314,7 +315,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(-40, 130, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -326,7 +327,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(-40, 121, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -336,7 +337,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(-40, 130, 10))
     
 
     # Plot title
@@ -419,7 +420,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -553,7 +554,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -574,7 +575,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(0, 120, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -586,7 +587,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(0, 111, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -596,7 +597,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(0, 120, 10))
     
 
     # Plot title
@@ -679,7 +680,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -700,7 +701,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(10, 120, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -712,7 +713,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(10, 111, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -722,7 +723,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(10, 120, 10))
     
 
     # Plot title
@@ -805,7 +806,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -826,7 +827,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(30, 130, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -838,7 +839,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(30, 121, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -846,9 +847,9 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.9, 
+                 shrink=0.875, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(30, 130, 10))
     
 
     # Plot title
@@ -931,7 +932,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1057,7 +1058,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1078,7 +1079,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(-40, 130, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -1090,7 +1091,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(-40, 121, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1100,12 +1101,12 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(-40, 130, 10))
     
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 2M TEMPERATURE [°F]", 
-                   fontsize=6, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1120,7 +1121,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=7, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1183,7 +1184,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1204,7 +1205,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(20, 120, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -1216,7 +1217,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(20, 111, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1226,7 +1227,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(20, 120, 10))
     
 
     # Plot title
@@ -1323,7 +1324,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1360,7 +1361,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(-20, 120, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -1372,7 +1373,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(-20, 111, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1380,9 +1381,9 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(-20, 120, 10))
     
 
     # Plot title
@@ -1465,7 +1466,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1502,7 +1503,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 130, 10), 
+                   levels=np.arange(-20, 130, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -1514,7 +1515,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 121, 1), 
+                   levels=np.arange(-20, 121, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1522,9 +1523,9 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.7, 
+                 shrink=0.775, 
                  pad=0.01,
-                 ticks=np.arange(-30, 130, 10))
+                 ticks=np.arange(-20, 130, 10))
     
 
     # Plot title
@@ -1607,7 +1608,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1749,7 +1750,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -1891,7 +1892,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2033,7 +2034,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2041,7 +2042,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.STATES.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2070,7 +2071,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 120, 10), 
+                   levels=np.arange(-20, 120, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -2082,7 +2083,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 111, 1), 
+                   levels=np.arange(-20, 111, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2092,7 +2093,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.375, 
                  pad=0.01,
-                 ticks=np.arange(-30, 120, 10))
+                 ticks=np.arange(-20, 120, 10))
     
 
     # Plot title
@@ -2175,7 +2176,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2232,7 +2233,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.65, 
+                 shrink=0.7, 
                  pad=0.01,
                  ticks=np.arange(-20, 120, 10))
     
@@ -2317,7 +2318,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2374,7 +2375,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.4, 
+                 shrink=0.375, 
                  pad=0.01,
                  ticks=np.arange(-10, 120, 10))
     
@@ -2459,7 +2460,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2601,7 +2602,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2658,7 +2659,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.5, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(-30, 110, 10))
     
@@ -2743,7 +2744,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -2800,7 +2801,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.7, 
+                 shrink=0.75, 
                  pad=0.01,
                  ticks=np.arange(10, 120, 10))
     
@@ -2885,7 +2886,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -3027,7 +3028,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -3084,7 +3085,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.7, 
                  pad=0.01,
                  ticks=np.arange(-10, 120, 10))
     
@@ -3169,7 +3170,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -3226,7 +3227,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.7, 
+                 shrink=0.675, 
                  pad=0.01,
                  ticks=np.arange(0, 130, 10))
     
@@ -3311,7 +3312,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
@@ -3348,7 +3349,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    mpcalc.smooth_gaussian(ds['2m_temperature'][i, :, :], 8),
-                   levels=np.arange(-30, 100, 10), 
+                   levels=np.arange(-40, 100, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -3360,7 +3361,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['2m_temperature'][i, :, :], 
-                   levels=np.arange(-30, 91, 1), 
+                   levels=np.arange(-40, 91, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3370,7 +3371,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(-30, 100, 10))
+                 ticks=np.arange(-40, 100, 10))
     
 
     # Plot title
@@ -3453,7 +3454,7 @@ for i in range(0, len(ds['step']), 1):
         cfeature.BORDERS.with_scale('50m'),
         edgecolor='black',
         facecolor='none',
-        linewidth=0.75,
+        linewidth=1,
         zorder=10
     )
     
