@@ -4,6 +4,11 @@ name: ECMWF IFS ENSEMBLE - Temperature
 on:
   workflow_dispatch:
 
+# Crucial: Queues this workflow with your others so force-pushes never overwrite each other
+concurrency:
+  group: repo-push-queue
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -13,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
@@ -54,15 +61,22 @@ jobs:
             exit 0
           fi
 
-          git commit -m "ECMWF IFS Ensemble 850mb Temperature All Regions Updated"
+          # Stash any unrelated modified files before pulling
+          git stash push -m "Temporary ECMWF IFS Ensemble pipeline changes" -- ":!$TARGET_FOLDER" || true
+
           for i in 1 2 3 4 5; do
-            if git pull --rebase origin main && git push origin main; then
-              echo "Successfully pushed!"
-              exit 0
+            echo "Push attempt $i of 5"
+
+            if git fetch origin main && git reset --soft origin/main && git commit --amend -m "Automated Weather Maps Update"; then
+              if git push --force-with-lease origin main; then
+                echo "Successfully pushed!"
+                exit 0
+              fi
             fi
-            git rebase --abort || true
+
             sleep 3
           done
+
           echo "Failed to push after 5 attempts"
           exit 1
 
@@ -72,6 +86,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
@@ -113,15 +129,20 @@ jobs:
             exit 0
           fi
 
-          git commit -m "ECMWF IFS Ensemble 2-Meter Temperature All Regions Updated"
+          git stash push -m "Temporary ECMWF IFS Ensemble pipeline changes" -- ":!$TARGET_FOLDER" || true
+
           for i in 1 2 3 4 5; do
-            if git pull --rebase origin main && git push origin main; then
-              echo "Successfully pushed!"
-              exit 0
+            echo "Push attempt $i of 5"
+
+            if git fetch origin main && git reset --soft origin/main && git commit --amend -m "Automated Weather Maps Update"; then
+              if git push --force-with-lease origin main; then
+                echo "Successfully pushed!"
+                exit 0
+              fi
             fi
-            git rebase --abort || true
+
             sleep 3
           done
+
           echo "Failed to push after 5 attempts"
           exit 1
-
