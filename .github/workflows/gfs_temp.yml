@@ -111,38 +111,22 @@ jobs:
         run: |
           sed -i 's/\r$//' scripts/GFS0P25/gfs_temp_2m.sh
           bash -x scripts/GFS0P25/gfs_temp_2m.sh
-
-      - name: Commit and push GFS 2-Meter Temperature Graphics
+     
+      - name: Commit and push GFS 850mb Temperature Graphics
         run: |
           set -e
-          TARGET_FOLDER="Graphics/GFS/Temperature/2m/"
+          TARGET_FOLDER="Graphics/GFS/Temperature/850/"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
             exit 1
           fi
 
-          git add -f "$TARGET_FOLDER"
+          # Remove tracked files in TARGET_FOLDER that are older than 1 day (or wipe old runs before staging)
+          find "$TARGET_FOLDER" -type f -mtime +1 -delete
+          find "$TARGET_FOLDER" -type d -empty -delete
 
-          if git diff --cached --quiet; then
-            echo "No new changes to commit in $TARGET_FOLDER"
-            exit 0
-          fi
+          # Stage both new files AND deletions (-A)
+          git add -A -f "$TARGET_FOLDER"
 
-          git stash push -m "Temporary GFS pipeline changes" -- ":!$TARGET_FOLDER" || true
-
-          for i in 1 2 3 4 5; do
-            echo "Push attempt $i of 5"
-
-            if git fetch origin main && git reset --soft origin/main && git commit --amend -m "Automated Weather Maps Update"; then
-              if git push --force-with-lease origin main; then
-                echo "Successfully pushed!"
-                exit 0
-              fi
-            fi
-
-            sleep 3
-          done
-
-          echo "Failed to push after 5 attempts"
-          exit 1
+      
