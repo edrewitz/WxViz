@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WxViz - Weather Model Viewer</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <h2 id="chartTitle">WxViz Model Viewer</h2>
+
+  <div class="selectors">
+    <div class="select-group">
+      <label for="graphicType">Plot Type</label>
+      <select id="graphicType"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="varSelect">Variable</label>
+      <select id="varSelect"></select>
+    </div>
+
+    <div class="select-group">
+      <label for="levelSelect">Level</label>
+      <select id="levelSelect"></select>
+    </div>
+
+    <div class="select-group">
+    <label for="regionSelect">Region:</label>
+    <select id="regionSelect"></select>
+
+    <label for="runSelect">Model Run:</label>
+    <select id="runSelect"></select>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" title="Previous Frame (Left Arrow)">&#9664; Prev</button>
+    <button id="playBtn" title="Play / Pause (Spacebar)">&#9654; Play</button>
+    <button id="nextBtn" title="Next Frame (Right Arrow)">Next &#9654;</button>
+
+    <input type="range" id="frameSlider" min="0" max="0" value="0" />
+    <span id="frameLabel">Loading...</span>
+
+    <label for="speedSelect" class="speed-label">Speed:</label>
+    <select id="speedSelect">
+      <option value="500">Slow (0.5s)</option>
+      <option value="250" selected>Normal (0.25s)</option>
+      <option value="100">Fast (0.1s)</option>
+    </select>
+  </div>
+
+  <div class="viewer">
+    <img id="wxImage" alt="Weather Forecast Map" />
+  </div>
+
+  <div class="hint">Tip: Use Left / Right Arrow keys to step through forecast hours, or Spacebar to Play/Pause.</div>
+
+</body>
+</html>
